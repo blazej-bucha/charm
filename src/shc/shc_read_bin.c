@@ -3,6 +3,7 @@
 #include <config.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 #include "../prec.h"
 #include "../err/err_set.h"
 #include "../err/err_propagate.h"
@@ -211,9 +212,12 @@ static int read_cnmsnm(FILE *fptr,
                        CHARM(shc) *shcs)
 {
     /* "fseek" needs "move_ptr" to be of "long" data type, so we do the
-     * conversion here explicitly, rather than implicitly when calling
-     * "fseek". */
-    long move_ptr = (long)((nmax_file - nmax) * sizeof(REAL));
+     * conversion here explicitly, rather than implicitly when calling "fseek".
+     * But first, let's check that we can safely cast "offset" to "long". */
+    unsigned long offset = (nmax_file - nmax) * sizeof(REAL);
+    if (offset > (unsigned long)(LONG_MAX))
+        return 4;
+    long move_ptr = (long)(offset);
     _Bool move_ptr_bool = nmax < nmax_file;
 
 
