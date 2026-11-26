@@ -87,7 +87,7 @@
 #if HAVE_MPI
 #   define MISC_SD_CALLOC__BOOL_ERR(x, size_dyn, size_stat, err, goto_label)  \
     (x) = (_Bool *)CHARM(calloc_aligned)(SIMD_MEMALIGN, (size_dyn),           \
-                                         sizeof(RI_SIMD));                    \
+                                         sizeof(_Bool));                      \
     if ((x) == NULL)                                                          \
     {                                                                         \
         CHARM(err_set)((err), __FILE__, __LINE__, __func__, CHARM_EMEM,       \
@@ -138,7 +138,7 @@
 #if HAVE_MPI
 #   define MISC_SD_CALLOC__BOOL_E(x, size_dyn, size_stat, e, goto_label)      \
     (x) = (_Bool *)CHARM(calloc_aligned)(SIMD_MEMALIGN, (size_dyn),           \
-                                         sizeof(RI_SIMD));                    \
+                                         sizeof(_Bool));                      \
     if ((x) == NULL)                                                          \
     {                                                                         \
         (e) = 1;                                                              \
