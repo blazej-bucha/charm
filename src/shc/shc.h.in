@@ -757,7 +757,7 @@ CHARM_EXTERN unsigned long CHARM_CDECL
  * The date strings ``"20050217.2400"``, ``"20050218"`` and ``"20050218.0000"``
  * represent the same epoch.  Similarly, ``"20050217.1360"`` and
  * ``"20050217.1400"`` are equal epochs.  Date strings having the format
- * ``"yyyyMMdd.2460"`` are not allowed.
+ * ``"yyyyMMdd.24mm"`` with ``mm > 0`` are not allowed.
  *
  * It must hold that ``nmax <= nmax_file``, where ``nmax_file`` is taken from
  * the ``max_degree`` keyword of the *gfc* file, and ``shcs->nmax >= nmax``.

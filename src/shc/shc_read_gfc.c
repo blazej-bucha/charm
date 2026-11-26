@@ -369,16 +369,13 @@ static REAL_EPOCH epoch_fraction(const char *date,
     }
 
 
-    if ((hour == 24) && (min == 60))
+    if ((hour == 24) && (min > 0))
     {
         snprintf(err_msg, CHARM_ERR_MAX_MSG,
-                         "Invalid combination of hours and minutes "
-                         "in the epoch string \"%s\".  If by \"hh = %02lu\" "
-                         "and \"mm = %02lu\" you mean the beginning of the "
-                         "next day, use either \"%04lu%02lu%02lu.0000\" or "
-                         "\"%04lu%02lu%02lu.2400\".",
-                         date, hour, min, year, month, day + 1, year, month,
-                         day);
+                         "Wrong format of \"epoch = %s\".  Minutes \"%02lu\" "
+                         "cannot be larger than zero when hours are "
+                         "\"%02lu\".",
+                         date, min, hour);
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
                        err_msg);
         goto FAILURE;
