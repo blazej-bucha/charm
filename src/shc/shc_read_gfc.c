@@ -12,6 +12,7 @@
 #include "shc_read_gfc.h"
 #include "shc_read_nmax_only.h"
 #include "shc_check_distribution.h"
+#include "shc_check_order.h"
 #include "../misc/misc_str2ul.h"
 #include "../misc/misc_str2real.h"
 #include "../misc/misc_scanf.h"
@@ -1002,7 +1003,17 @@ FAILURE_FORMAT:
             READ_DEG_ORD(n, s1, "degree", pathname);
             if (n > nmax)
                 continue;
+
+
             READ_DEG_ORD(m, s2, "order", pathname);
+            CHARM(shc_check_order)(n, m, err);
+            if (!CHARM(err_isempty)(err))
+            {
+                CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+                goto EXIT;
+            }
+
+
             READ_CNM_SNM(cnm, s3, SHC_READ_GFC_GFC, n, m, pathname);
             if (m == 0)
                 snm = PREC(0.0);

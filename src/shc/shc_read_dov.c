@@ -10,6 +10,7 @@
 #include "shc_read_mtdt.h"
 #include "shc_read_nmax_only.h"
 #include "shc_check_distribution.h"
+#include "shc_check_order.h"
 #include "../err/err_set.h"
 #include "../err/err_propagate.h"
 #include "../err/err_check_distribution.h"
@@ -208,6 +209,14 @@ unsigned long CHARM(shc_read_dov)(const char *pathname,
         m = CHARM(misc_str2ul)(m_str, "Failed to convert harmonic order "
                                "to the \"unsigned long int\" data format.",
                                err);
+        if (!CHARM(err_isempty)(err))
+        {
+            CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+            goto EXIT;
+        }
+
+
+        CHARM(shc_check_order)(n, m, err);
         if (!CHARM(err_isempty)(err))
         {
             CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
