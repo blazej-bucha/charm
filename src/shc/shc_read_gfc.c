@@ -518,29 +518,19 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
     /* --------------------------------------------------------------------- */
     /* These variables are used to mark that a specific keyword of the "gfc"
      * file has been found */
-    _Bool nmax_found, mu_found, r_found, errors_found, eoh_found, boh_found;
-    nmax_found = mu_found = r_found = errors_found = eoh_found = boh_found = 0;
+    _Bool nmax_found, mu_found, r_found, errors_found;
+    _Bool norm_found, format_found;
+    nmax_found = mu_found = r_found = errors_found = 0;
+    norm_found = format_found = 0;
 
 
-    /* These variables are set to true if the "begin_of_head" keyword was not
-     * found before reaching the keyword and an error was encountered when
-     * processing the value of that keyword.  This needed is because
-     * "begin_of_head" is not a mandatory keyword of "gfc" files, in which case
-     * the keywords have to be taken from the comments section.  But if
-     * "begin_of_head" will appear later, the error in conversion is not a real
-     * error, because it happened in the comments section. */
-    _Bool nmax_err, mu_err, r_err, errors_err, norm_err, format_err;
-    nmax_err = mu_err = r_err = errors_err = norm_err = format_err = 0;
-
-
-    /* These variables are used to store the value of the keyword that couldn't
-     * be processed if "nmax_err", "mu_err", ... are true */
-    char nmax_err_str[SCANF_BUFFER];
-    char mu_err_str[SCANF_BUFFER];
-    char r_err_str[SCANF_BUFFER];
-    char errors_err_str[SCANF_BUFFER];
-    char norm_err_str[SCANF_BUFFER];
-    char format_err_str[SCANF_BUFFER];
+    /* These variables are used to store the value of the keyword */
+    char nmax_str[SCANF_BUFFER];
+    char mu_str[SCANF_BUFFER];
+    char r_str[SCANF_BUFFER];
+    char errors_str[SCANF_BUFFER];
+    char norm_str[SCANF_BUFFER];
+    char format_str[SCANF_BUFFER];
 
 
     int ret;
@@ -592,153 +582,66 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
             continue;
 
 
-        /* Is this the line specifying the begin_of_head keyword? */
-        if (strcmp(key_str, SHC_READ_GFC_BOH) == 0)
-            boh_found = 1;
-        else
-            boh_found = 0;
-
-
-        /* Is this the line specifying the end_of_head keyword? */
+        /* If we have reached the end of the header, stop reading the header
+         * section and proceed with processing the values of the keywords. */
         if (strcmp(key_str, SHC_READ_GFC_EOH) == 0)
-            eoh_found = 1;
-        else
-            eoh_found = 0;
+            break;
 
 
-        /* From now on, we are searching for a keyword and its value, so "ret"
-         * must be two */
+        if (strcmp(key_str, SHC_READ_GFC_BOH) == 0)
+        {
+            /* So we found the optional "begin_of_head" keyword.  Therefore,
+             * everything up to this point was just a comment.  So let's set
+             * "nmax_found", "mu_found", ... to "0", as we have to look for
+             * them again. */
+            nmax_found = mu_found = r_found = errors_found = norm_found = 0;
+            format_found = 0;
+        }
+
+
+        /* From now on, we are searching for keywords and their values, so
+         * "ret" must be two */
         if (ret != 2)
             continue;
 
 
         if (strcmp(key_str, SHC_READ_GFC_NMAX) == 0)
         {
-            nmax_err  = 0;
-            nmax_file = CHARM(misc_str2ul)(val_str, "", err);
-            if (!CHARM(err_isempty)(err))
-            {
-                strcpy(nmax_err_str, val_str);
-                nmax_err = 1;
-                CHARM(err_reset)(err);
-            }
-
-
-            if (boh_found && nmax_err)
-            {
-FAILURE_NMAX:
-                wrong_value_required_type = "unsigned long int";
-                goto FAILURE_STR2NUM;
-            }
+            strcpy(nmax_str, val_str);
             nmax_found = 1;
         }
         else if ((strcmp(key_str, SHC_READ_GFC_EARTH_GM) == 0) ||
                  (strcmp(key_str, SHC_READ_GFC_GM) == 0))
         {
-            mu_err   = 0;
-            mu_file  = CHARM(misc_str2real)(val_str, "", err);
-            if (!CHARM(err_isempty)(err))
-            {
-                strcpy(mu_err_str, val_str);
-                mu_err = 1;
-                CHARM(err_reset)(err);
-            }
-
-
-            if (boh_found && mu_err)
-            {
-FAILURE_MU:
-                wrong_value_required_type = "REAL";
-                goto FAILURE_STR2NUM;
-            }
+            strcpy(mu_str, val_str);
             mu_found = 1;
         }
         else if (strcmp(key_str, SHC_READ_GFC_R) == 0)
         {
-            r_err   = 0;
-            r_file  = CHARM(misc_str2real)(val_str, "", err);
-            if (!CHARM(err_isempty)(err))
-            {
-                strcpy(r_err_str, val_str);
-                r_err = 1;
-                CHARM(err_reset)(err);
-            }
-
-
-            if (boh_found && r_err)
-            {
-FAILURE_R:
-                wrong_value_required_type = "REAL";
-                goto FAILURE_STR2NUM;
-            }
+            strcpy(r_str, val_str);
             r_found = 1;
         }
         else if (strcmp(key_str, SHC_READ_GFC_ERRORS) == 0)
         {
-            errors_err = 0;
-            if (strcmp(val_str, SHC_READ_GFC_ERRORS_NO) == 0)
-                errors_no = 1;
-            else if (strcmp(val_str, SHC_READ_GFC_ERRORS_CALIBRATED) == 0)
-                errors_cal = 1;
-            else if (strcmp(val_str, SHC_READ_GFC_ERRORS_FORMAL) == 0)
-                errors_form = 1;
-            else if (strcmp(val_str,
-                            SHC_READ_GFC_ERRORS_CALIBRATED_AND_FORMAL) == 0)
-                errors_cal_form = 1;
-            else
-            {
-                errors_err = 1;
-                strcpy(errors_err_str, val_str);
-                if (boh_found)
-                {
-FAILURE_ERRORS:
-                    wrong_value_of_keyword = SHC_READ_GFC_ERRORS;
-                    goto FAILURE_UNSUPPORTED_KEYWORD;
-                }
-            }
+            strcpy(errors_str, val_str);
             errors_found = 1;
         }
         else if (strcmp(key_str, SHC_READ_GFC_NORM) == 0)
         {
-            norm_err = 0;
-            if (strcmp(val_str, SHC_READ_GFC_NORM_FULL) != 0)
-            {
-                norm_err = 1;
-                strcpy(norm_err_str, val_str);
-                if (boh_found)
-                {
-FAILURE_NORM:
-                    wrong_value_of_keyword = SHC_READ_GFC_NORM;
-                    goto FAILURE_UNSUPPORTED_KEYWORD;
-                }
-            }
-            /* "norm" is an optional keyword, so no "norm_found" here */
+            strcpy(norm_str, val_str);
+            norm_found = 1;
         }
         else if (strcmp(key_str, SHC_READ_GFC_FORMAT) == 0)
         {
-            format_err = 0;
-            if (strcmp(val_str, SHC_READ_GFC_FORMAT1d0) == 0)
-                icgem1d0 = 1;
-            else if (strcmp(val_str, SHC_READ_GFC_FORMAT2d0) == 0)
-                icgem2d0 = 1;
-            else
-            {
-                format_err = 1;
-                strcpy(format_err_str, val_str);
-                if (boh_found)
-                {
-FAILURE_FORMAT:
-                    wrong_value_of_keyword = SHC_READ_GFC_FORMAT;
-                    goto FAILURE_UNSUPPORTED_KEYWORD;
-                }
-            }
-            /* "format" is an optional keyword, so no "format_found" here */
+            strcpy(format_str, val_str);
+            format_found = 1;
         }
 
-    } while (!eoh_found);
+    } while (1);
 
 
     /* Check whether all mandatory keywords were found */
+    /* ..................................................................... */
     const char *not_found_keyword = NULL;
     if (!nmax_found)
         not_found_keyword = SHC_READ_GFC_NMAX;
@@ -751,63 +654,93 @@ FAILURE_FORMAT:
     if (not_found_keyword != NULL)
     {
         snprintf(err_msg, CHARM_ERR_MAX_MSG,
-                         "Couldn't find the \"%s\" keyword before reaching "
-                         "the \"%s\" keyword in \"%s\".",
+                         "Couldn't find the mandatory \"%s\" keyword or its "
+                         "value before reaching the \"%s\" keyword in \"%s\".",
                 not_found_keyword, SHC_READ_GFC_EOH, pathname);
         CHARM(err_set)(err, __FILE__, __LINE__, __func__,
                        CHARM_EFILEIO, err_msg);
         goto EXIT;
     }
+    /* ..................................................................... */
 
 
-    /* Now, after reading the comment and header sections, we have go back
-     * a bit and to check whether the values of the individual keywords were
-     * properly processed *if the "begin_of_head" keyword was *not* found*.
-     * This is because if "begin_of_head" was not found, we had to take the
-     * values from the comments section.  But in this case, we did not want to
-     * throw errors if the values were invalid, simply because the
-     * "begin_of_head" keyword might appear later, implying this was a comment
-     * section indeed.  This complicated procedure results from the definition
-     * of "gfc" files. */
-    if (!boh_found)
+    /* Process the values of mandatory keywords */
+    /* ..................................................................... */
+    nmax_file = CHARM(misc_str2ul)(nmax_str, "", err);
+    if (!CHARM(err_isempty)(err))
     {
-        if (nmax_err)
+        strcpy(val_str, nmax_str);
+        strcpy(key_str, SHC_READ_GFC_NMAX);
+        wrong_value_required_type = "unsigned long int";
+        goto FAILURE_STR2NUM;
+    }
+
+
+    mu_file = CHARM(misc_str2real)(mu_str, "", err);
+    if (!CHARM(err_isempty)(err))
+    {
+        strcpy(val_str, mu_str);
+        strcpy(key_str, SHC_READ_GFC_ALL_GM_KEYWORDS);
+        wrong_value_required_type = "REAL";
+        goto FAILURE_STR2NUM;
+    }
+
+
+    r_file = CHARM(misc_str2real)(r_str, "", err);
+    if (!CHARM(err_isempty)(err))
+    {
+        strcpy(val_str, r_str);
+        strcpy(key_str, SHC_READ_GFC_R);
+        wrong_value_required_type = "REAL";
+        goto FAILURE_STR2NUM;
+    }
+
+
+    if (strcmp(errors_str, SHC_READ_GFC_ERRORS_NO) == 0)
+        errors_no = 1;
+    else if (strcmp(errors_str, SHC_READ_GFC_ERRORS_CALIBRATED) == 0)
+        errors_cal = 1;
+    else if (strcmp(errors_str, SHC_READ_GFC_ERRORS_FORMAL) == 0)
+        errors_form = 1;
+    else if (strcmp(errors_str,
+                    SHC_READ_GFC_ERRORS_CALIBRATED_AND_FORMAL) == 0)
+        errors_cal_form = 1;
+    else
+    {
+        strcpy(val_str, errors_str);
+        strcpy(key_str, SHC_READ_GFC_ERRORS);
+        wrong_value_of_keyword = SHC_READ_GFC_ERRORS;
+        goto FAILURE_UNSUPPORTED_KEYWORD;
+    }
+    /* ..................................................................... */
+
+
+    /* Process the values of optional keywords */
+    /* ..................................................................... */
+    if (norm_found)
+    {
+        /* In case of the "norm" keyword, throw an error only if its value is
+         * "SHC_READ_GFC_NORM_UNNORMALIZED". */
+        if (strcmp(norm_str, SHC_READ_GFC_NORM_UNNORMALIZED) == 0)
         {
-            strcpy(val_str, nmax_err_str);
-            strcpy(key_str, SHC_READ_GFC_NMAX);
-            goto FAILURE_NMAX;
-        }
-        else if (mu_err)
-        {
-            strcpy(val_str, mu_err_str);
-            strcpy(key_str, SHC_READ_GFC_ALL_GM_KEYWORDS);
-            goto FAILURE_MU;
-        }
-        else if (r_err)
-        {
-            strcpy(val_str, r_err_str);
-            strcpy(key_str, SHC_READ_GFC_R);
-            goto FAILURE_R;
-        }
-        else if (errors_err)
-        {
-            strcpy(val_str, errors_err_str);
-            strcpy(key_str, SHC_READ_GFC_ERRORS);
-            goto FAILURE_ERRORS;
-        }
-        else if (norm_err)
-        {
-            strcpy(val_str, norm_err_str);
+            strcpy(val_str, norm_str);
             strcpy(key_str, SHC_READ_GFC_NORM);
-            goto FAILURE_NORM;
-        }
-        else if (format_err)
-        {
-            strcpy(val_str, format_err_str);
-            strcpy(key_str, SHC_READ_GFC_FORMAT);
-            goto FAILURE_FORMAT;
+            wrong_value_of_keyword = SHC_READ_GFC_NORM;
+            goto FAILURE_UNSUPPORTED_KEYWORD;
         }
     }
+
+
+    if (format_found)
+    {
+        if (strcmp(format_str, SHC_READ_GFC_FORMAT1d0) == 0)
+            icgem1d0 = 1;
+        else if (strcmp(format_str, SHC_READ_GFC_FORMAT2d0) == 0)
+            icgem2d0 = 1;
+        /* We do not consider other values of the "format" keyword as an error
+         * */
+    }
+    /* ..................................................................... */
 
 
     if (CHARM(shc_read_nmax_only)(nmax, shcs))

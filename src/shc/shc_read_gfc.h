@@ -90,6 +90,8 @@ extern "C"
 /* *If* the "GFC_NORM" keyword is found, its value has to be "GFC_NORM_FULL" */
 #undef SHC_READ_GFC_NORM_FULL
 #define SHC_READ_GFC_NORM_FULL "fully_normalized"
+#undef SHC_READ_GFC_NORM_UNNORMALIZED
+#define SHC_READ_GFC_NORM_UNNORMALIZED "unnormalized"
 
 
 /* Keywords from the data section of "gfc" files */
