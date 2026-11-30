@@ -168,7 +168,27 @@ void CHARM(shc_block_get_mlast_ncs_root)(const CHARM(shc) *shcs,
                )
                 ncoeffs = ncoeffs_tmp;
             else
+            {
+                if (m == m_get)
+                {
+                    /* We need the loop to be executed at least once without
+                     * reaching the "break" statement below.
+                     *
+                     * If we got here, this means that we cannot transmit even
+                     * the smallest number of coefficients required by CHarm,
+                     * so an error is reported.  This should never happen
+                     * though because of how "shc_block" is allocated. */
+                    snprintf(err_msg, CHARM_ERR_MAX_MSG,
+                             "Too low value of \"shcs_block->ncs_max\".  "
+                             "Increase the global variable "
+                             "\"charm[fq]_glob_shc_block_nmax_multiplier\".");
+                    CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                                   CHARM_EFUNCARG, err_msg);
+                }
+
+
                 break;
+            }
         }
         m--;
 
