@@ -14,8 +14,7 @@ extern "C"
 #endif
 
 
-/**
- * Checks whether elements of a double ``a`` array of ``size`` meet the
+/** Checks whether elements of a double ``a`` array of ``size > 1`` meet the
  * following conditions:
  *
  * 1) the ``first`` element of the array is smaller than or equal to the
@@ -30,16 +29,19 @@ extern "C"
  * If ``every_nth = 2``, the function does the same, but for ``every_nth``
  * element starting from ``first``.
  *
- * @return ``0`` if all conditions are met; otherwise, returned is the number 
- * of the condition that is not satisfied.  In case of an error, returned is 
+ * @return ``0`` if all conditions are met; otherwise, returned is the number
+ * of the condition that is not satisfied.  In case of an error, returned is
  * the ``-9999`` value.
  *
  * Error reported by the function (if any) is written to ``err``.
  *
  * */
-extern int CHARM(misc_arr_chck_lin_incr)(const REAL *a, size_t na,
-                                         size_t first, size_t every_nth,
-                                         REAL eps, CHARM(err) *err);
+extern int CHARM(misc_arr_chck_lin_incr)(const REAL *a,
+                                         size_t na,
+                                         size_t first,
+                                         size_t every_nth,
+                                         REAL eps,
+                                         CHARM(err) *err);
 
 
 #ifdef __cplusplus
