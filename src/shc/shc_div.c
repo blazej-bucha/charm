@@ -85,7 +85,9 @@ void CHARM(shc_div)(CHARM(shc) *rop,
             if ((n <= op1->nmax) && (n <= op2->nmax))
             {
                 rop->c[m][nmm] = op1->c[m][nmm] / op2->c[m][nmm];
-                if (m > 0)
+                if (m == 0)
+                    rop->s[m][nmm] = PREC(0.0);
+                else if (m > 0)
                     rop->s[m][nmm] = op1->s[m][nmm] / op2->s[m][nmm];
             }
             else
