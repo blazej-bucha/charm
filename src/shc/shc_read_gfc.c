@@ -172,7 +172,7 @@ static REAL_EPOCH epoch_fraction(const char *date,
 
 
     /* Let "date" to point to the first non-space character */
-    while (isspace(date[0]))
+    while (isspace((unsigned char)(date[0])))
         date++;
 
 
