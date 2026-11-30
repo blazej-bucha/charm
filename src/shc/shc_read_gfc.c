@@ -1044,8 +1044,13 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
              * "is_within_time_period" */
             if (trnd_found && dot_found)
             {
+                snprintf(err_msg, CHARM_ERR_MAX_MSG,
+                         "Wrong format of \"%s\".  "
+                         "The following keywords cannot be combined in a "
+                         "single file: \"%s\" and \"%s\".",
+                         pathname, SHC_READ_GFC_TRND, SHC_READ_GFC_DOT);
                 CHARM(err_set)(err, __FILE__, __LINE__, __func__,
-                               CHARM_EFILEIO, "");
+                               CHARM_EFILEIO, err_msg);
                 goto EXIT;
             }
             else if ((trnd_found || dot_found) && asin_found && acos_found)
