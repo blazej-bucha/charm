@@ -989,6 +989,12 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
             if (n > nmax)
                 continue;
             READ_DEG_ORD(m, s2, "order", pathname);
+            CHARM(shc_check_order)(n, m, err);
+            if (!CHARM(err_isempty)(err))
+            {
+                CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+                goto EXIT;
+            }
             /* ------------------------------------------------------------- */
 
 
@@ -1100,6 +1106,12 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
             if (n_tmp > nmax)
                 continue;
             READ_DEG_ORD(m_tmp, s2, "order", pathname);
+            CHARM(shc_check_order)(n_tmp, m_tmp, err);
+            if (!CHARM(err_isempty)(err))
+            {
+                CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+                goto EXIT;
+            }
             EXPECTED_DEGREE_ORDER(s0, n, m, pathname, n_tmp, m_tmp, s3, s4);
             /* ------------------------------------------------------------- */
 
@@ -1204,6 +1216,12 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
             if (n_tmp > nmax)
                 continue;
             READ_DEG_ORD(m_tmp, s2, "order", pathname);
+            CHARM(shc_check_order)(n_tmp, m_tmp, err);
+            if (!CHARM(err_isempty)(err))
+            {
+                CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+                goto EXIT;
+            }
             EXPECTED_DEGREE_ORDER(s0, n, m, pathname, n_tmp, m_tmp, s3, s4);
             /* ------------------------------------------------------------- */
 
