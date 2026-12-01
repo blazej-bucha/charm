@@ -112,7 +112,7 @@ void CHARM(shc_write_bin)(const CHARM(shc) *shcs,
     }
 
 
-    /* The scaling parameter */
+    /* The radius of the reference sphere */
     if (fwrite(&(shcs->r), sizeof(REAL), 1, fptr) != 1)
     {
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFILEIO,
@@ -131,7 +131,7 @@ void CHARM(shc_write_bin)(const CHARM(shc) *shcs,
     if (write_cnmsnm(shcs, nmax, 0, fptr))
     {
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFILEIO,
-                       "Failed to write the \"C\" coefficients).");
+                       "Failed to write the \"C\" coefficients.");
         goto EXIT;
     }
     /* ===================================================================== */
@@ -146,7 +146,7 @@ void CHARM(shc_write_bin)(const CHARM(shc) *shcs,
     if (write_cnmsnm(shcs, nmax, 1, fptr))
     {
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFILEIO,
-                       "Failed to write the \"S\" coefficients).");
+                       "Failed to write the \"S\" coefficients.");
         goto EXIT;
     }
     /* ===================================================================== */

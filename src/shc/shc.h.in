@@ -554,7 +554,7 @@ CHARM_EXTERN charm@P@_shc * CHARM_CDECL
 
 
 
-/** @brief Creates ``charm@P@_shc`` by coping spherical harmonic coefficients
+/** @brief Creates ``charm@P@_shc`` by copying spherical harmonic coefficients
  * of ``shcs`` starting at degree ``nmin`` and ending at degree ``nmax``.  The
  * output structure is allocated up to degree ``nmax_shcs_out`` and all
  * coefficients outside the ``nmin`` to ``nmax`` range are set to zero.

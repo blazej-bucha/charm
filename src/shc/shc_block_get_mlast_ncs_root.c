@@ -59,7 +59,7 @@ void CHARM(shc_block_get_mlast_ncs_root)(const CHARM(shc) *shcs,
         /* ----------------------------------------------------------------- */
 
 
-        /* Identify the MPI process and a its chunk that holds coefficients of
+        /* Identify the MPI process and its chunk that holds coefficients of
          * order "m_get". */
         /* ----------------------------------------------------------------- */
         _Bool have_m = 0;

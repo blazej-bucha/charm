@@ -30,7 +30,7 @@
 
 /* Symbolic constants */
 /* ------------------------------------------------------------------------- */
-/* Suze of the char array to store a single line of the "gfc" file */
+/* Size of the char array to store a single line of the "gfc" file */
 #undef NLINE
 #define NLINE (12 * SCANF_BUFFER + 11)
 
@@ -1065,8 +1065,7 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
             }
             else if ((trnd_found || dot_found) && asin_found && acos_found)
                 /* All keywords associated with "gfct" were found, so reset
-                 * reset some variables to false, so that we can continue
-                 * reading */
+                 * some variables to false, so that we can continue reading */
                 trnd_found = dot_found = asin_found = acos_found = 0;
             else if (trnd_found || dot_found || asin_found || acos_found)
             {
