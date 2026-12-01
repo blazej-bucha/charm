@@ -569,7 +569,7 @@ CHARM_EXTERN charm@P@_shc * CHARM_CDECL
  *
  * * ``nmax`` cannot be smaller than ``nmin``,
  *
- * * ``nmin_shcs_out`` cannot be smaller than ``nmax``,
+ * * ``nmax_shcs_out`` cannot be smaller than ``nmax``,
  *
  * * ``charm@P@_shc.distributed`` must be ``0``.
  *
@@ -696,7 +696,7 @@ CHARM_EXTERN void CHARM_CDECL charm@P@_shc_free(charm@P@_shc *shcs);
  *              if (shcs == NULL)
  *                  exit(CHARM_FAILURE);
  *
- *              // Set "nmax" to some value value equal to or smaller than
+ *              // Set "nmax" to some value equal to or smaller than
  *              // "nmax_file"
  *              // [Here goes your code]
  *
@@ -1625,10 +1625,11 @@ CHARM_EXTERN void CHARM_CDECL
  *
  * \endverbatim
  *
- * @note The ``shcs->mu`` and ``shcs->r`` parameters are **not** used to
- * evaluate the differece degree variances, since this appears to be the most
- * common way in practice. However, the values of ``mu`` and ``r`` in ``shcs1``
- * and ``shcs2`` **must** be equal (the function performs a check on this).
+ * @note The ``charm@P@_shc.mu`` and ``charm@P@_shc.r`` parameters are **not**
+ * used to evaluate the difference degree amplitudes, since this appears to be
+ * the most common way in practice. However, the values of ``mu`` and ``r`` in
+ * ``shcs1`` and ``shcs2`` **must** be equal (the function performs a check on
+ * this).
  *
  * */
 CHARM_EXTERN void CHARM_CDECL
@@ -1661,17 +1662,18 @@ CHARM_EXTERN void CHARM_CDECL
  *
  * \endverbatim
  *
- * @note The ``shcs->mu`` and ``shcs->r`` parameters are **not** used to
- * evaluate the difference degree amplitudes, since this appears to be the most
- * common way in practice. However, the values of ``mu`` and ``r`` in ``shcs1``
- * and ``shcs2`` **must** be equal (the function performs a check on this).
+ * @note The ``charm@P@_shc.mu`` and ``charm@P@_shc.r`` parameters are **not**
+ * used to evaluate the difference degree amplitudes, since this appears to be
+ * the most common way in practice. However, the values of ``mu`` and ``r`` in
+ * ``shcs1`` and ``shcs2`` **must** be equal (the function performs a check on
+ * this).
  *
  * */
 CHARM_EXTERN void CHARM_CDECL
                   charm@P@_shc_dda(const charm@P@_shc *shcs1,
                                    const charm@P@_shc *shcs2,
                                    unsigned long nmax,
-                                   @RDT@ *da,
+                                   @RDT@ *dda,
                                    charm@P@_err *err);
 
 
