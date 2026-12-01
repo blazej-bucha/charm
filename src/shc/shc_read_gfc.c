@@ -17,6 +17,7 @@
 #include "../misc/misc_str2real.h"
 #include "../misc/misc_scanf.h"
 #include "../misc/misc_check_radius.h"
+#include "../misc/misc_is_nearly_equal.h"
 #include "../err/err_set.h"
 #include "../err/err_propagate.h"
 #include "../err/err_check_distribution.h"
@@ -1325,6 +1326,18 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
                                CHARM_EFILEIO, err_msg);
                 goto EXIT;
             }
+            if (CHARM(misc_is_nearly_equal)(p,
+                                            PREC(0.0),
+                                            CHARM(glob_threshold)))
+            {
+                snprintf(err_msg, CHARM_ERR_MAX_MSG,
+                                  "The phase factor in the line \"%s\" cannot "
+                                  "be zero.", line);
+                CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                               CHARM_EFILEIO, err_msg);
+                goto EXIT;
+            }
+
 
 
             if (icgem1d0_no_epoch)
