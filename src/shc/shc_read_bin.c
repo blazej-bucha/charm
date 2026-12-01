@@ -8,6 +8,7 @@
 #include "../err/err_set.h"
 #include "../err/err_propagate.h"
 #include "../err/err_check_distribution.h"
+#include "../misc/misc_check_radius.h"
 #include "shc_reset_coeffs.h"
 #include "shc_check_distribution.h"
 #include "shc_read_nmax_only.h"
@@ -151,7 +152,15 @@ unsigned long CHARM(shc_read_bin)(const char *pathname,
      * "shcs" structure.  Note that we do not touch "shcs->nmax", "shcs->nc"
      * and "shcs->ns". */
     shcs->mu = mu;
-    shcs->r  = r;
+
+
+    CHARM(misc_check_radius)(r, err);
+    if (!CHARM(err_isempty)(err))
+    {
+        CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+        goto EXIT;
+    }
+    shcs->r = r;
 
 
     /* Reset all coefficients in "shcs" to zero */

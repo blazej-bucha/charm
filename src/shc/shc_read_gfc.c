@@ -16,6 +16,7 @@
 #include "../misc/misc_str2ul.h"
 #include "../misc/misc_str2real.h"
 #include "../misc/misc_scanf.h"
+#include "../misc/misc_check_radius.h"
 #include "../err/err_set.h"
 #include "../err/err_propagate.h"
 #include "../err/err_check_distribution.h"
@@ -748,7 +749,15 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
 
 
     shcs->mu = mu_file;
-    shcs->r  = r_file;
+
+
+    CHARM(misc_check_radius)(r_file, err);
+    if (!CHARM(err_isempty)(err))
+    {
+        CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+        goto EXIT;
+    }
+    shcs->r = r_file;
 
 
     /* If "format" is not specified, default format is "icgem1.0" as per
