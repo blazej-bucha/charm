@@ -107,8 +107,7 @@ int CHARM(shc_check_chunk_orders)(unsigned long nmax,
             max_tmp = order[2 * jj + 1];
 
 
-            if (((min >= min_tmp ) && (min <= max_tmp)) ||
-                ((max >= min_tmp ) && (max <= max_tmp)))
+            if (CHARM_MAX(min, min_tmp) <= CHARM_MIN(max, max_tmp))
             {
                 snprintf(err_msg, CHARM_ERR_MAX_MSG,
                                  "Chunks \"%lu, %lu\" and \"%lu, %lu\" "
