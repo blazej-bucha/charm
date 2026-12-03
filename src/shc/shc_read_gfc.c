@@ -331,7 +331,7 @@ static REAL_EPOCH epoch_fraction(const char *date,
             CHARM(err_reset)(err);
             snprintf(err_msg, CHARM_ERR_MAX_MSG,
                              "Failed to convert the value of hours "
-                             "\"hh = %s\" in the epoch string string \"%s\" "
+                             "\"hh = %s\" in the epoch string \"%s\" "
                              "to an unsinged long int.", hh, date);
             CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
                            err_msg);
@@ -355,7 +355,7 @@ static REAL_EPOCH epoch_fraction(const char *date,
             CHARM(err_reset)(err);
             snprintf(err_msg, CHARM_ERR_MAX_MSG,
                              "Failed to convert the value of minutes "
-                             "\"mm = %s\" in the epoch string string \"%s\" "
+                             "\"mm = %s\" in the epoch string \"%s\" "
                              "to an unsigned long int.", mm, date);
             CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
                            err_msg);
