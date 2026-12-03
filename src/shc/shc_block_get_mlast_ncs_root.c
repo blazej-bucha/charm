@@ -184,8 +184,11 @@ void CHARM(shc_block_get_mlast_ncs_root)(const CHARM(shc) *shcs,
                              "\"charm[fq]_glob_shc_block_nmax_multiplier\".");
                     CHARM(err_set)(err, __FILE__, __LINE__, __func__,
                                    CHARM_EFUNCARG, err_msg);
-                    goto FAILURE;
                 }
+
+
+                if (!CHARM_ERR_ISEMPTY_ALL_MPI_PROCESSES(err))
+                    goto FAILURE;
 
 
                 break;
