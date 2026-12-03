@@ -13,7 +13,7 @@
 
 
 /* Returns an index of "C_{mcurr, mcurr}" and "S_{mcurr, mcurr}" in
- * "shcs_block->c" and "shcs_block->c" with respect to the chunk starting with
+ * "shcs_block->c" and "shcs_block->s" with respect to the chunk starting with
  * order "shcs_block_mfirst" with "mcurr >= shcs_block_mfirst". */
 unsigned long CHARM(shc_block_get_idx)(const CHARM(shc_block) *shcs_block,
                                        unsigned long mcurr)

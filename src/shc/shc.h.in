@@ -1626,7 +1626,7 @@ CHARM_EXTERN void CHARM_CDECL
  * \endverbatim
  *
  * @note The ``charm@P@_shc.mu`` and ``charm@P@_shc.r`` parameters are **not**
- * used to evaluate the difference degree amplitudes, since this appears to be
+ * used to evaluate the difference degree variances, since this appears to be
  * the most common way in practice. However, the values of ``mu`` and ``r`` in
  * ``shcs1`` and ``shcs2`` **must** be equal (the function performs a check on
  * this).
