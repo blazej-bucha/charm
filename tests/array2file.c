@@ -38,7 +38,11 @@ long int array2file(char *file, REAL *f, size_t n)
     }
 
 
-    fclose(fptr);
+    if (fclose(fptr))
+    {
+        fprintf(stderr, "Couldn't flush the stream for \"%s\"\n", file);
+        exit(CHARM_FAILURE);
+    }
     /* --------------------------------------------------------------------- */
 
 

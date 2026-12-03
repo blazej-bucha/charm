@@ -1369,7 +1369,13 @@ unsigned long CHARM(shc_read_gfc)(const char *pathname,
 
 
 EXIT:
-    fclose(fptr);
+    if (fclose(fptr))
+    {
+        snprintf(err_msg, CHARM_ERR_MAX_MSG, "Couldn't flush the stream for "
+                                             "\"%s\".", pathname);
+        CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                       CHARM_EFILEIO, err_msg);
+    }
     return nmax_file;
 
 

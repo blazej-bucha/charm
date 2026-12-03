@@ -55,6 +55,9 @@ unsigned long CHARM(shc_read_mtx)(const char *pathname,
             return CHARM_SHC_NMAX_ERROR;
         }
     }
+
+
+    char msg[CHARM_ERR_MAX_MSG];
     /* ===================================================================== */
 
 
@@ -67,7 +70,6 @@ unsigned long CHARM(shc_read_mtx)(const char *pathname,
     FILE *fptr = fopen(pathname, "r");
     if (fptr == NULL)
     {
-        char msg[CHARM_ERR_MAX_MSG];
         snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't open \"%s\".", pathname);
         CHARM(err_set)(err, __FILE__, __LINE__, __func__,
                        CHARM_EFILEIO, msg);
@@ -282,7 +284,13 @@ unsigned long CHARM(shc_read_mtx)(const char *pathname,
 
 
 EXIT:
-    fclose(fptr);
+    if (fclose(fptr))
+    {
+        snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't flush the stream for "
+                                         "\"%s\".", pathname);
+        CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                       CHARM_EFILEIO, msg);
+    }
     return nmax_file;
 }
 
