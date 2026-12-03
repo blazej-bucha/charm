@@ -12,9 +12,9 @@
 
 #include <config.h>
 #include "../prec.h"
-#include "../src/simd/simd.h"
-#include "../src/simd/calloc_aligned.h"
-#include "../src/simd/free_aligned.h"
+#include "../simd/simd.h"
+#include "../simd/calloc_aligned.h"
+#include "../simd/free_aligned.h"
 
 
 /* Initializations */
