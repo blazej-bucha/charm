@@ -61,7 +61,11 @@
 #else
 #   define MISC_SD_CALLOC_REAL_SIMD_ERR(x, size_dyn, size_stat, err,          \
                                         goto_label)                           \
-        REAL_SIMD (x)[(size_stat)];
+        REAL_SIMD (x)[(size_stat)];                                           \
+        for (size_t ii = 0; ii < (size_stat); ii++)                           \
+        {                                                                     \
+            (x)[ii] = SET_ZERO_R;                                             \
+        }
 #endif
 
 
@@ -79,7 +83,11 @@
     }
 #else
 #   define MISC_SD_CALLOC_RI_SIMD_ERR(x, size_dyn, size_stat, err, goto_label)\
-        RI_SIMD (x)[(size_stat)];
+        RI_SIMD (x)[(size_stat)];                                             \
+        for (size_t ii = 0; ii < (size_stat); ii++)                           \
+        {                                                                     \
+            (x)[ii] = SET_ZERO_RI;                                            \
+        }
 #endif
 
 
@@ -96,7 +104,11 @@
     }
 #else
 #   define MISC_SD_CALLOC__BOOL_ERR(x, size_dyn, size_stat, err, goto_label)  \
-        _Bool (x)[(size_stat)];
+        _Bool (x)[(size_stat)];                                               \
+        for (size_t ii = 0; ii < (size_stat); ii++)                           \
+        {                                                                     \
+            (x)[ii] = 0;                                                      \
+        }
 #endif
 /* ------------------------------------------------------------------------- */
 
