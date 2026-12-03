@@ -172,7 +172,7 @@ typedef struct
      * \verbatim embed:rst:leading-asterisk
      *  .. code-block:: c
      *
-     *      charm@P@_pnmj *pnmj = charm@P@_leg_pnmj_calloc(nmax, CHARM_LEG_PMNJ)
+     *      charm@P@_pnmj *pnmj = charm@P@_leg_pnmj_calloc(nmax, CHARM_LEG_PMNJ);
      *      for (unsigned long m = 0; m <= nmax; m++)
      *          for (unsigned long n = m; n <= nmax; n++)
      *              for (unsigned long j = 0; j <= (n / 2); j++)
@@ -186,7 +186,7 @@ typedef struct
      * \verbatim embed:rst:leading-asterisk
      *  .. code-block:: c
      *
-     *      charm@P@_pnmj *pnmj = charm@P@_leg_pnmj_calloc(nmax, CHARM_LEG_PMJN)
+     *      charm@P@_pnmj *pnmj = charm@P@_leg_pnmj_calloc(nmax, CHARM_LEG_PMJN);
      *      for (unsigned long m = 0; m <= nmax; m++)
      *          for (unsigned long j = 0; j <= (nmax / 2); j++)
      *              for (unsigned long n = CHARM_MAX(m, 2 * j); n <= nmax; n++)
