@@ -12,7 +12,7 @@
 
 
 /* Returns index of the "d1", "d2", "d3", "d4" element of a 4D array of
- * dimmensions "nd1", "nd2", "nd3", "nd4".  */
+ * dimensions "nd1", "nd2", "nd3", "nd4".  */
 size_t CHARM(misc_idx_4d)(unsigned long d1,
                           unsigned long d2,
                           unsigned long d3,

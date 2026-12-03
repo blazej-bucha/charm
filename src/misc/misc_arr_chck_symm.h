@@ -18,8 +18,8 @@ extern "C"
  * Checks whether a double ``arr`` array of ``size`` is symmetric with respect
  * to ``center``, that is, meets the following criteria:
  *
- * 1) ``arr[i] - center == center - arr[size - 1 - i]`` for ``i = 0, 1, ..., 
- * floor(size / 2)`` (up to some numerical threshold ``eps``),
+ * 1) ``arr[i] - center == center - arr[size - 1 - i]`` for ``i = 0, 1, ...,
+ * floor(size / 2) - 1`` (up to some numerical threshold ``eps``),
  *
  * 2) if ``size`` is odd, the middle element of ``arr`` is equal to ``center`` 
  * (within some numerical threshold ``eps``).
