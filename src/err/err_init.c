@@ -40,7 +40,7 @@ CHARM(err) *CHARM(err_init)(void)
 
 
     err->line = malloc(CHARM_ERR_MAX_LEVEL * sizeof(size_t));
-    if (err->file == NULL)
+    if (err->line == NULL)
         goto FAILURE_1;
 
 
