@@ -132,7 +132,7 @@ extern "C"
  *   numerical quadrature methods in historical perspective. Geophysical 
  *   Journal International 118:707-716
  *
- * - Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and 
+ * - Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and
  *   Company, San Francisco, 364 pp
  *
  * - Fukushima, T. (2012) Numerical computation of spherical harmonics of 
@@ -558,7 +558,7 @@ CHARM_EXTERN void CHARM_CDECL
  *   sphere. Reports of the Department of Geodetic Science, Report No. 310, 140 
  *   pp
  *
- * * Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and 
+ * * Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and
  *   Company, San Francisco, 364 pp
  *
  * * Jekeli, C., Lee, J. K., Kwon, J. H. (2007) On the computation and 
