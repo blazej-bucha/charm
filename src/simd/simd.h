@@ -545,9 +545,7 @@
             __m128 sums = PF(add)(x, shuf);
             return P(cvtss_f32)(P(add_ss)(sums, PF(movehl)(shuf, sums)));
 #       else
-            return P(cvtsd_f64)(_mm_add_sd(x,
-                                PF(castps)(_mm_movehl_ps(_mm_undefined_ps(),
-                                                         _mm_castpd_ps(x)))));
+            return P(cvtsd_f64)(P(add_sd)(x, PF(unpackhi)(x, x)));
 #       endif
         }
 #   elif HAVE_AVX || HAVE_AVX2

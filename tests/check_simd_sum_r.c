@@ -22,15 +22,17 @@ long int check_simd_sum_r(void)
     long int e = 0;
 
 
-    /* Test array "x = [0, 1, 2, ..., SIMD_SIZE - 1]" */
+    /* Test array "x = [0, 1, 2, ..., SIMD_SIZE - 1] + 0.5" */
     REAL *x = (REAL *)CHARM(calloc_aligned)(SIMD_MEMALIGN, SIMD_SIZE,
                                             sizeof(REAL));
     for (int i = 0; i < SIMD_SIZE; i++)
-        x[i] = (REAL)i;
+        x[i] = (REAL)i + PREC(0.5);
 
 
     /* Reference sum */
-    REAL ref = (SIMD_SIZE * (SIMD_SIZE - PREC(1.0))) / PREC(2.0);
+    REAL ref = PREC(0.0);
+    for (int i = 0; i < SIMD_SIZE; i++)
+        ref += x[i];
 
 
     e += cmp_vals_real(SUM_R(LOAD_R(x)), ref, CHARM(glob_threshold));
