@@ -33,6 +33,10 @@ int CHARM(mpfr_ndarray_check)(const mpfr_ndarray *x,
         return 0;
 
 
+    if (x->ndim < ndim)
+        return 3;
+
+
     va_list ap;
     va_start(ap, ndim);
     size_t n;
