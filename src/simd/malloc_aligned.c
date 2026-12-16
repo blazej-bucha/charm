@@ -1,6 +1,7 @@
 /* Header files */
 /* ------------------------------------------------------------------------- */
 #include <config.h>
+#include "simd.h"
 #ifndef SIMD
 #   include <stdlib.h>
 #elif HAVE_POSIX_MEMALIGN
@@ -13,7 +14,6 @@
 #   include <malloc.h>
 #endif
 #include "../prec.h"
-#include "simd.h"
 #include "malloc_aligned.h"
 /* ------------------------------------------------------------------------- */
 
