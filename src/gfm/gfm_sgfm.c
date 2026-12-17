@@ -868,6 +868,12 @@ CHARM_EXTERN void CHARM_CDECL
          * and (3) the "p"th shape power */
         /* ----------------------------------------------------------------- */
         shcs = CHARM(shc_calloc)(nmaxp_threshold, PREC(1.0), PREC(1.0));
+        if (shcs == NULL)
+        {
+            CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EMEM,
+                           CHARM_ERR_MALLOC_FAILURE);
+            goto EXIT;
+        }
         /* ----------------------------------------------------------------- */
 
 
@@ -973,6 +979,14 @@ CHARM_EXTERN void CHARM_CDECL
                 shcs_tmp = CHARM(shc_calloc)(CHARM_MIN(shcs->nmax,
                                                        (unsigned long)v),
                                              PREC(1.0), PREC(1.0));
+                if (shcs_tmp == NULL)
+                {
+                    CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                                   CHARM_EMEM, CHARM_ERR_MALLOC_FAILURE);
+                    goto EXIT;
+                }
+
+
                 for (unsigned long m = 0; m <= shcs_tmp->nmax; m++)
                 {
                     for (unsigned long n = m; n <= shcs_tmp->nmax; n++)
