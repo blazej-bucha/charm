@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
@@ -13,8 +13,8 @@
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -49,11 +49,11 @@
     <link rel="prev" title="Welcome to CHarm" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -136,11 +136,9 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
     <p class="title logo__title">CHarm v0.4.11-dev</p>
@@ -501,7 +499,7 @@ and Windows (x86_64), install PyHarm using <code class="docutils literal notrans
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pyharm
 </pre></div>
 </div>
-<p>This will install PyHarm together will all the dependencies.  These include
+<p>This will install PyHarm together with all the dependencies.  These include
 a pre-compiled CHarm library, which is internally called by PyHarm, some
 other C libraries (FFTW, MPFR, GMP and OpenMP libraries) and the Python
 package NumPy.</p>
@@ -537,7 +535,7 @@ To list all available formats, execute <code class="docutils literal notranslate
 </section>
 <section id="contact">
 <span id="id3"></span><h2>Contact<a class="headerlink" href="#contact" title="Link to this heading">#</a></h2>
-<p>Should you have any comments, questions, bug report or criticism, please feel
+<p>Should you have any comments, questions, bug reports or criticism, please feel
 free to contact the author, Blažej Bucha, at <a class="reference external" href="mailto:blazej&#46;bucha&#37;&#52;&#48;stuba&#46;sk">blazej<span>&#46;</span>bucha<span>&#64;</span>stuba<span>&#46;</span>sk</a>.  Further
 products developed by the author can be found at <a class="reference external" href="https://www.blazejbucha.com">https://www.blazejbucha.com</a>.</p>
 </section>
@@ -670,7 +668,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 01, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

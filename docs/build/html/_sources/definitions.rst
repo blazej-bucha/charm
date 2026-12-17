@@ -56,7 +56,7 @@ Notation summary
        coefficients of degree :math:`n` and order :math:`m`
 
    * - :math:`\mu`
-     - Scalling parameter of spherical harmonic coefficients (for instance, the
+     - Scaling parameter of spherical harmonic coefficients (for instance, the
        geocentric gravitational constant)
 
    * - :math:`R > 0`
@@ -231,7 +231,7 @@ Now some **non-symmetric** point grids:
 
        -35.0, -25.0, -15.0, -4.99, 5.0, 15.0, 25.0, 35.0
 
-- This one is obviosly not symmetric:
+- This one is obviously not symmetric:
 
   .. code-block:: none
 
@@ -412,7 +412,7 @@ synthesis,
 
 If the evaluation points :math:`(r, \varphi,\lambda)` form a grid (as defined
 in :ref:`points_cells`), highly efficient FFT-based algorithms can be employed
-(e.g., Colombo, 1981; Sneeuw, 1994; Jekeli et al, 2007; Rexer and Hirt, 2015).
+(e.g., Colombo, 1981; Sneeuw, 1994; Jekeli et al., 2007; Rexer and Hirt, 2015).
 CHarm takes advantage of these algorithms in order to achieve efficient
 grid-wise numerical computations.
 

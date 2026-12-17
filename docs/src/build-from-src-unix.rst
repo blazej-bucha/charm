@@ -49,7 +49,7 @@ Optional
 
 * `MPFR <https://mpfr.org>`_ for arbitrary precision arithmetic on floating 
   point numbers with correct rounding.  CHarm can be compiled without the MPFR 
-  support, though at the cost of loosing the ability to spatially limit the 
+  support, though at the cost of losing the ability to spatially limit the 
   integration radius in spectral gravity forward modelling.
 
 
@@ -285,11 +285,11 @@ following flags to the ``./configure`` call.
   distributed-memory architectures (no parallelization by default).
 
   MPI parallelization combined with distributed-memory systems like HPC 
-  clusters allows you to conduct spherical harmonic transforms up to a few 
-  hundred thousands.  The basic idea is to distribute the signal and spherical 
-  harmonic coefficients over several computing nodes, because these data may 
-  consume hundreds of GBs of RAM.  Such an amount of memory is only rarely 
-  available on a single shared-memory system.
+  clusters allows you to conduct spherical harmonic transforms up to degrees of 
+  a few hundred thousands.  The basic idea is to distribute the signal and 
+  spherical harmonic coefficients over several computing nodes, because these 
+  data may consume hundreds of GBs of RAM.  Such an amount of memory is only 
+  rarely available on a single shared-memory system.
 
   In addition to HPC clusters, you can also take advantage of MPI if you have 
   a few ordinary PCs connected through some network protocol (e.g., SSH).  This 
@@ -631,9 +631,10 @@ The following flags may be used in addition to ``--enable-python``.
 
         python3 -m site --user-site
 
-    The output might like ``/home/isaac/.local/lib/python3.9/site-packages``, 
-    depending on the version of your Python and on your OS.  Based on this 
-    path, you can specify your installation path; in this case it is
+    The output might look like 
+    ``/home/isaac/.local/lib/python3.9/site-packages``, depending on the 
+    version of your Python and on your OS.  Based on this path, you can specify 
+    your installation path; in this case it is
     ``--with-python_prefix=/home/isaac/.local``.  Note that the 
     ``lib/python3.9/site-packages`` directories have to be omitted, as they are 
     added to the installation path automatically.

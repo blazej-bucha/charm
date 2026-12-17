@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
@@ -13,8 +13,8 @@
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -49,11 +49,11 @@
     <link rel="prev" title="Cookbook" href="cookbook.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -136,11 +136,9 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
     <p class="title logo__title">CHarm v0.4.11-dev</p>
@@ -1489,7 +1487,7 @@ doi:10.1029/2019JE006086.</p></li>
 <p>The density model of Goossens et al. (2020) was transformed into the form
 required by our forward modelling method.  While the transformed models that we
 use in this example are realistic, it is not recommended to use them in any
-real task.  They were create for learning purposes only.</p>
+real task.  They were created for learning purposes only.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;charm/charm.h&gt;</span>
@@ -2683,7 +2681,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 01, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

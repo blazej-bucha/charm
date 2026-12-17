@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
@@ -13,8 +13,8 @@
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -49,11 +49,11 @@
     <link rel="prev" title="Building from source" href="build-from-src.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -136,11 +136,9 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
     <p class="title logo__title">CHarm v0.4.11-dev</p>
@@ -505,7 +503,7 @@ distributions).</p></li>
 systems (e.g., high-performance computing clusters).</p></li>
 <li><p><a class="reference external" href="https://mpfr.org">MPFR</a> for arbitrary precision arithmetic on floating
 point numbers with correct rounding.  CHarm can be compiled without the MPFR
-support, though at the cost of loosing the ability to spatially limit the
+support, though at the cost of losing the ability to spatially limit the
 integration radius in spectral gravity forward modelling.</p></li>
 </ul>
 </section>
@@ -711,11 +709,11 @@ variable.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">--enable-mpi</span></code> to enable MPI parallelization for shared- and
 distributed-memory architectures (no parallelization by default).</p>
 <p>MPI parallelization combined with distributed-memory systems like HPC
-clusters allows you to conduct spherical harmonic transforms up to a few
-hundred thousands.  The basic idea is to distribute the signal and spherical
-harmonic coefficients over several computing nodes, because these data may
-consume hundreds of GBs of RAM.  Such an amount of memory is only rarely
-available on a single shared-memory system.</p>
+clusters allows you to conduct spherical harmonic transforms up to degrees of
+a few hundred thousands.  The basic idea is to distribute the signal and
+spherical harmonic coefficients over several computing nodes, because these
+data may consume hundreds of GBs of RAM.  Such an amount of memory is only
+rarely available on a single shared-memory system.</p>
 <p>In addition to HPC clusters, you can also take advantage of MPI if you have
 a few ordinary PCs connected through some network protocol (e.g., SSH).  This
 will allow you to distribute your large data sets across your PCs.</p>
@@ -991,9 +989,10 @@ user packages, for instance,</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>site<span class="w"> </span>--user-site
 </pre></div>
 </div>
-<p>The output might like <code class="docutils literal notranslate"><span class="pre">/home/isaac/.local/lib/python3.9/site-packages</span></code>,
-depending on the version of your Python and on your OS.  Based on this
-path, you can specify your installation path; in this case it is
+<p>The output might look like
+<code class="docutils literal notranslate"><span class="pre">/home/isaac/.local/lib/python3.9/site-packages</span></code>, depending on the
+version of your Python and on your OS.  Based on this path, you can specify
+your installation path; in this case it is
 <code class="docutils literal notranslate"><span class="pre">--with-python_prefix=/home/isaac/.local</span></code>.  Note that the
 <code class="docutils literal notranslate"><span class="pre">lib/python3.9/site-packages</span></code> directories have to be omitted, as they are
 added to the installation path automatically.</p>
@@ -1157,7 +1156,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 01, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

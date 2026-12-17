@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
@@ -13,8 +13,8 @@
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -50,11 +50,11 @@
     <link rel="prev" title="CHarm (C API)" href="api-c.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -137,11 +137,9 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
     <p class="title logo__title">CHarm v0.4.11-dev</p>
@@ -1210,7 +1208,7 @@ The path to the output file in <code class="docutils literal notranslate"><span 
 </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><a class="reference internal" href="#structcharm__shc_1a241fa5b0edae9a1574e948e5a6269b68"><span class="std std-ref"><span class="pre">charm_shc.mu</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#structcharm__shc_1a847dadddf26eeffc5b5060f4f745d20a"><span class="std std-ref"><span class="pre">charm_shc.r</span></span></a></code> parameters are <strong>not</strong> used to evaluate the difference degree amplitudes, since this appears to be the most common way in practice. However, the values of <code class="docutils literal notranslate"><span class="pre">mu</span></code> and <code class="docutils literal notranslate"><span class="pre">r</span></code> in <code class="docutils literal notranslate"><span class="pre">shcs1</span></code> and <code class="docutils literal notranslate"><span class="pre">shcs2</span></code> <strong>must</strong> be equal (the function performs a check on this). </p>
+<p>The <code class="docutils literal notranslate"><a class="reference internal" href="#structcharm__shc_1a241fa5b0edae9a1574e948e5a6269b68"><span class="std std-ref"><span class="pre">charm_shc.mu</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#structcharm__shc_1a847dadddf26eeffc5b5060f4f745d20a"><span class="std std-ref"><span class="pre">charm_shc.r</span></span></a></code> parameters are <strong>not</strong> used to evaluate the difference degree variances, since this appears to be the most common way in practice. However, the values of <code class="docutils literal notranslate"><span class="pre">mu</span></code> and <code class="docutils literal notranslate"><span class="pre">r</span></code> in <code class="docutils literal notranslate"><span class="pre">shcs1</span></code> and <code class="docutils literal notranslate"><span class="pre">shcs2</span></code> <strong>must</strong> be equal (the function performs a check on this). </p>
 </div>
 </dd></dl>
 
@@ -1577,7 +1575,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 01, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

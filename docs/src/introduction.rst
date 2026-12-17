@@ -74,7 +74,7 @@ Installation
 
      pip install pyharm
 
-  This will install PyHarm together will all the dependencies.  These include 
+  This will install PyHarm together with all the dependencies.  These include 
   a pre-compiled CHarm library, which is internally called by PyHarm, some 
   other C libraries (FFTW, MPFR, GMP and OpenMP libraries) and the Python 
   package NumPy.
@@ -125,7 +125,7 @@ To list all available formats, execute ``cd docs && make help``.
 Contact
 =======
 
-Should you have any comments, questions, bug report or criticism, please feel
+Should you have any comments, questions, bug reports or criticism, please feel
 free to contact the author, Blažej Bucha, at blazej.bucha@stuba.sk.  Further
 products developed by the author can be found at `https://www.blazejbucha.com
 <https://www.blazejbucha.com>`_.

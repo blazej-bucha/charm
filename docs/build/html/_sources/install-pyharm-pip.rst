@@ -34,7 +34,7 @@ The CHarm binaries were compiled using the following settings.
   ``/fp:fast`` relax some rules on floating point arithmetics in favour of 
   gaining some additional computing speed.  As a result, the accuracy may be 
   slightly *worse* than when not using these flags.  Normally, however, one 
-  does not need to bother by this.  Should you need compliance with the IEEE 
+  does not need to bother with this.  Should you need compliance with the IEEE 
   specifications, compile the library on your own without these flags.
 * ``--enable-mpfr`` to enable spatially restricted spectral gravity forward 
   modelling.

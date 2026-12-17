@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
@@ -13,8 +13,8 @@
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -50,11 +50,11 @@
     <link rel="prev" title="Building from source on Windows 10 and later" href="build-from-src-non-unix.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -137,11 +137,9 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
     <p class="title logo__title">CHarm v0.4.11-dev</p>
@@ -509,7 +507,7 @@ degree <span class="math notranslate nohighlight">\(n\)</span> and order <span c
 coefficients of degree <span class="math notranslate nohighlight">\(n\)</span> and order <span class="math notranslate nohighlight">\(m\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mu\)</span></p></td>
-<td><p>Scalling parameter of spherical harmonic coefficients (for instance, the
+<td><p>Scaling parameter of spherical harmonic coefficients (for instance, the
 geocentric gravitational constant)</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(R &gt; 0\)</span></p></td>
@@ -657,7 +655,7 @@ larger than the CHarm’s internal threshold limit (see <a class="reference inte
 </pre></div>
 </div>
 </li>
-<li><p>This one is obviosly not symmetric:</p>
+<li><p>This one is obviously not symmetric:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>80, 70, 60, 50, 40, 30, 25, 20, 15
 </pre></div>
 </div>
@@ -808,7 +806,7 @@ synthesis,</p>
 \lambda) \right) \, \bar{P}_{nm}(\sin\varphi){.}\]</div>
 <p>If the evaluation points <span class="math notranslate nohighlight">\((r, \varphi,\lambda)\)</span> form a grid (as defined
 in <a class="reference internal" href="#points-cells"><span class="std std-ref">Evaluation points and evaluation cells</span></a>), highly efficient FFT-based algorithms can be employed
-(e.g., Colombo, 1981; Sneeuw, 1994; Jekeli et al, 2007; Rexer and Hirt, 2015).
+(e.g., Colombo, 1981; Sneeuw, 1994; Jekeli et al., 2007; Rexer and Hirt, 2015).
 CHarm takes advantage of these algorithms in order to achieve efficient
 grid-wise numerical computations.</p>
 <p>In addition to point values of <span class="math notranslate nohighlight">\(f\)</span>, CHarm computes also mean values of
@@ -974,7 +972,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 01, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>
