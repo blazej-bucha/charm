@@ -1,3 +1,25 @@
+Upcoming release:
+
+This release fixes a few bugs in CHarm and makes many tiny improvements in the 
+source code.
+
+* Fixed a bug that accepted some overlapping portions of spherical harmonic 
+  coefficients distributed with MPI.
+
+* Fixed a bug that used `_knot_mask8` instead of `_knot_mask16` in 
+  in single precision with AVX-512.
+
+* Truncation coefficients in spatially limited spectral gravity-forward 
+  modelling are now computed by a non-singular expression for unnormalized 
+  Legendre functions.  Previously, a singular expression was used.  Spherical 
+  harmonic synthesis and analysis from the `charm_shs` and `charm_sha` modules, 
+  respectively, are unaffected by this.
+
+* Added check of the order value when reading coefficients from the `tbl`, 
+  `gfc` and `dov` text formats.
+
+* Many minor improvements in the documentation.
+
 CHarm 0.4.11:
 
 * Added support for reading and writing spherical harmonic coefficients to the 
