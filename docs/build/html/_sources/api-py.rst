@@ -22,8 +22,33 @@ are only a few easy-to-remember systematic differences in PyHarm’s API when
 working in single precision, so separate documentation is omitted. The list of 
 the differences is given in :ref:`PyHarm_in_single_precision`.
 
+.. list-table::
+   :header-rows: 1
+
+   * - Module
+     - Description
+   * - :doc:`pyharm.shc </api-py-shc>`
+     - Spherical harmonic coefficients
+   * - :doc:`pyharm.crd </api-py-crd>`
+     - Coordinates of evaluation points and cells
+   * - :doc:`pyharm.shs </api-py-shs>`
+     - Spherical harmonic synthesis
+   * - :doc:`pyharm.sha </api-py-sha>`
+     - Spherical harmonic analysis
+   * - :doc:`pyharm.gfm </api-py-gfm>`
+     - Gravity-forward modelling
+   * - :doc:`pyharm.leg </api-py-leg>`
+     - Legendre functions
+   * - :doc:`pyharm.integ </api-py-integ>`
+     - Integrals
+   * - :doc:`pyharm.misc </api-py-misc>`
+     - Miscellaneous
+   * - :doc:`pyharm.glob </api-py-glob>`
+     - Global variables
+
 .. toctree::
    :titlesonly:
+   :hidden:
 
    pyharm.shc <api-py-shc>
    pyharm.crd <api-py-crd>
