@@ -311,12 +311,23 @@ void CHARM(gfm_cap_quu)(const mpfr_t rref,
          * never knows... */
         /* ................................................................. */
         if (dkdr->ndim != dkdrdp->ndim)
+        {
+            CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
+                           "The dimensions of \"dkdr\" and \"dkdrdp\" do not "
+                           "match.");
             goto EXIT;
+        }
 
 
         for (size_t l = 0; l < dkdr->ndim; l++)
             if (dkdr->shape[l] != dkdrdp->shape[l])
+            {
+                CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                               CHARM_EFUNCARG,
+                               "The shapes of \"dkdr\" and \"dkdrdp\" do not "
+                               "match.");
                 goto EXIT;
+            }
         /* ................................................................. */
 
 
