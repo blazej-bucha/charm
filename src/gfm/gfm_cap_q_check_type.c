@@ -12,7 +12,7 @@
 
 
 
-/* Checks for the supported type of the trunction coefficients */
+/* Checks for the supported type of the truncation coefficients */
 void CHARM(gfm_cap_q_check_type)(unsigned type,
                                  CHARM(err) *err)
 {

@@ -1098,10 +1098,10 @@ CHARM_EXTERN void CHARM_CDECL
                 /* Since we have multiplied "shcs" by "vnmc" above, now we have
                  * to divide "shcs" by "vnmc" to get things back as they were.
                  * This is necessary only in case of cap-modified SGFM and if
-                 * "kmin != kmax".  The rational is that for the next radial
+                 * "kmin != kmax".  The rationale is that for the next radial
                  * derivative, we need a new set of truncation coefficients,
                  * but the original "shcs".  So we either have to store an
-                 * additinal copy of "shcs", which requires significant amount
+                 * additional copy of "shcs", which requires significant amount
                  * of additional RAM or we now divide "shcs" by "vnmc" and in
                  * the next loop iteration of "k", we will have the same "shcs"
                  * (except perhaps for rounding errors).

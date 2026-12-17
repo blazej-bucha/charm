@@ -130,7 +130,7 @@ void CHARM(gfm_cap_quu)(const mpfr_t rref,
 
     /* Legendre functions */
     /* --------------------------------------------------------------------- */
-    /* "u" represents the maximum order of the derivative of the trunction
+    /* "u" represents the maximum order of the derivative of the truncation
      * coefficients with respect to "psi" */
     pnm = CHARM(mpfr_ndarray_malloc)(NBITS, 2, (size_t)(u + 1),
                                      (size_t)(nmax + 1));
@@ -410,7 +410,7 @@ void CHARM(gfm_cap_quu)(const mpfr_t rref,
     size_t idx_pnm1 = pnm->shape[1];
 
 
-    /* To compute the trunction coefficients, we in fact need only Legendre
+    /* To compute the truncation coefficients, we in fact need only Legendre
      * functions of order "m".  Therefore, we can recompute only the elements
      * of "pnm->data" that are related to this order, as only these elements
      * will be used later.

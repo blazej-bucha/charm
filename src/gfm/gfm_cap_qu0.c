@@ -1031,7 +1031,7 @@ void CHARM(gfm_cap_qu0)(const mpfr_t rref,
 
 
 
-    /* Compute the trunction coefficients (Eq. 74 of Bucha et al., 2019) */
+    /* Compute the truncation coefficients (Eq. 74 of Bucha et al., 2019) */
     /* --------------------------------------------------------------------- */
     /* First, set all truncation coefficients to zero (other parts of the code
      * rely on this) */

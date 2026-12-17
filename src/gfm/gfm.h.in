@@ -667,7 +667,7 @@ CHARM_EXTERN void CHARM_CDECL charm@P@_gfm_cap_density_const(
 
 
 
-/** @brief Computes trunction coefficients ``::CHARM_GFM_Q00``,
+/** @brief Computes truncation coefficients ``::CHARM_GFM_Q00``,
  *  ``::CHARM_GFM_Q10``, ``::CHARM_GFM_Q11``, ``::CHARM_GFM_Q20``,
  *  ``::CHARM_GFM_Q21``, ``::CHARM_GFM_Q22`` that are used in spectral gravity
  *  forward modelling with spatially limited integration radius.

@@ -31,7 +31,7 @@ void CHARM(gfm_global_density_lateral)(const CHARM(shc) *shape_shcs,
     /* Check input arguments.  Most of the checks are left to
      * "gfm_global_density_3d".  Here, we check only "density_nmax" and
      * "density_shcs", so that the error messages make sense with respect to
-     * input paramters to this function. */
+     * input parameters to this function. */
     /* --------------------------------------------------------------------- */
     if (density_nmax > density_shcs->nmax)
     {
