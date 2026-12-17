@@ -1,6 +1,6 @@
-=====================================
-Some definitions to make things clear
-=====================================
+===========
+Definitions
+===========
 
 
 Notation summary
