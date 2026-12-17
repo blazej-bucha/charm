@@ -2,13 +2,13 @@ Installing
 **********
 
 PyHarm (the Python wrapper) can either be installed via "pip" or it
-can be build from source.  Users having no or little experience with
+can be built from source.  Users having no or little experience with
 compiling from the command line are advised to use "pip".  Advanced
 users are recommended to build from source.  This gives you the
 freedom to tailor PyHarm to your CPU which is likely to improve the
 performance compared to the generic binaries installed by "pip".
 
-CHarm (the C library) has to be build from source.
+CHarm (the C library) has to be built from source.
 
 * Installation of PyHarm with pip
 
@@ -53,7 +53,7 @@ The CHarm binaries were compiled using the following settings.
   math" and "/fp:fast" relax some rules on floating point arithmetics
   in favour of gaining some additional computing speed.  As a result,
   the accuracy may be slightly *worse* than when not using these
-  flags.  Normally, however, one does not need to bother by this.
+  flags.  Normally, however, one does not need to bother with this.
   Should you need compliance with the IEEE specifications, compile the
   library on your own without these flags.
 
@@ -143,8 +143,8 @@ Optional
 
 * MPFR for arbitrary precision arithmetic on floating point numbers
   with correct rounding.  CHarm can be compiled without the MPFR
-  support, though at the cost of loosing the ability to spatially
-  limit the integration radius in spectral gravity forward modelling.
+  support, though at the cost of losing the ability to spatially limit
+  the integration radius in spectral gravity forward modelling.
 
 
 Installation on Linux
@@ -372,11 +372,11 @@ the following flags to the "./configure" call.
 
   MPI parallelization combined with distributed-memory systems like
   HPC clusters allows you to conduct spherical harmonic transforms up
-  to a few hundred thousands.  The basic idea is to distribute the
-  signal and spherical harmonic coefficients over several computing
-  nodes, because these data may consume hundreds of GBs of RAM.  Such
-  an amount of memory is only rarely available on a single shared-
-  memory system.
+  to degrees of a few hundred thousands.  The basic idea is to
+  distribute the signal and spherical harmonic coefficients over
+  several computing nodes, because these data may consume hundreds of
+  GBs of RAM.  Such an amount of memory is only rarely available on a
+  single shared-memory system.
 
   In addition to HPC clusters, you can also take advantage of MPI if
   you have a few ordinary PCs connected through some network protocol
@@ -691,7 +691,7 @@ The following flags may be used in addition to "--enable-python".
 
        python3 -m site --user-site
 
-    The output might like "/home/isaac/.local/lib/python3.9/site-
+    The output might look like "/home/isaac/.local/lib/python3.9/site-
     packages", depending on the version of your Python and on your OS.
     Based on this path, you can specify your installation path; in
     this case it is "--with-python_prefix=/home/isaac/.local".  Note
@@ -761,7 +761,7 @@ GCC doesn’t seem to properly align the memory which is required to
 execute SIMD CPU instructions.  You won’t get any compilation error,
 but when running your program or the check program ("make check"), you
 will most likely get a segfault error.  Clang, for instance, does its
-job properly, even under Cygwin, so is recommended in this case.
+job properly, even under Cygwin, so it is recommended in this case.
 
 The last path you can (but do not want to) take is to build the
 library using the Microsoft’s MSVC compiler.  To make it work, install
