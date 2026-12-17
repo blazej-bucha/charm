@@ -368,6 +368,10 @@ void CHARM(sha_point)(const CHARM(point) *pnt,
 BARRIER_FFTW:
         FFTW(free)(x1);
         FFTW(free)(x2);
+
+
+        if (!CHARM_ERR_ISEMPTY_ALL_MPI_PROCESSES(err))
+            goto FAILURE_1;
     }
     /* --------------------------------------------------------------------- */
 
