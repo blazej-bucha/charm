@@ -141,9 +141,9 @@ void CHARM(shs_grd_fft_lc)(unsigned long m,
          *
          * In this order we call below the "FC" macro ("l", "r", "p" for
          * "GRAD_1"; "ll", "lr", "lp", "rr", "rp" and "pp" for "GRAD_2").  Do
-         * not change this order, as this affects the of the output quantities.
-         * This is also the order of the symbolic constants "GRAD_L", "GRAD_R",
-         * ... "GRAD_PP" in "shs_point_gradn.h"  */
+         * not change this order, as this affects the ordering of the output
+         * quantities.  This is also the order of the symbolic constants
+         * "GRAD_L", "GRAD_R", ... "GRAD_PP" in "shs_point_gradn.h"  */
         FC(0, );
 
 
