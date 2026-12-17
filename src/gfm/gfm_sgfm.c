@@ -1107,7 +1107,7 @@ CHARM_EXTERN void CHARM_CDECL
                  * (except perhaps for rounding errors).
                  *
                  * Things get complicated if "v > 0".  In that case, "vnmc" up
-                 * to degree "n < 0" are zero.  Therefore, these coefficients
+                 * to degree "n < v" are zero.  Therefore, these coefficients
                  * were extracted from "shcs" to "shcs_tmp" before and now they
                  * have to be restored. */
                 if (kmin != kmax)
