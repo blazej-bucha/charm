@@ -170,7 +170,7 @@ static void export_shcs_powers(CHARM(shc) *shcs,
                        path, ndp, p, ndi, i);
 
 
-    if ((ret > 0) && ((size_t)ret > sizeof(buf)))
+    if ((ret > 0) && ((size_t)ret >= sizeof(buf)))
     {
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
                        "Too small string buffer for the output file name.");
