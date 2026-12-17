@@ -1039,7 +1039,7 @@ void CHARM(gfm_cap_qu0)(const mpfr_t rref,
     if (!CHARM(err_isempty)(err))
     {
         CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
-        return;
+        goto EXIT;
     }
 
 
