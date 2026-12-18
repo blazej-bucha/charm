@@ -17,8 +17,39 @@ working in single or quadruple precision, so separate documentations are
 omitted.  The list of the differences is given in
 :ref:`CHarm_in_single_and_quad_precision`.
 
+.. list-table::
+   :header-rows: 1
+
+   * - Module
+     - Description
+   * - :doc:`charm_shc </api-c-shc>`
+     - Spherical harmonic coefficients
+   * - :doc:`charm_crd </api-c-crd>`
+     - Coordinates of evaluation points and cells
+   * - :doc:`charm_shs </api-c-shs>`
+     - Spherical harmonic synthesis
+   * - :doc:`charm_sha </api-c-sha>`
+     - Spherical harmonic analysis
+   * - :doc:`charm_gfm </api-c-gfm>`
+     - Gravity-forward modelling
+   * - :doc:`charm_leg </api-c-leg>`
+     - Legendre functions
+   * - :doc:`charm_integ </api-c-integ>`
+     - Integrals
+   * - :doc:`charm_misc </api-c-misc>`
+     - Miscellaneous
+   * - :doc:`charm_err </api-c-err>`
+     - Error handling
+   * - :doc:`charm_mpi </api-c-mpi>`
+     - Distributed computing with MPI
+   * - :doc:`charm_glob </api-c-glob>`
+     - Global variables
+   * - :doc:`charm </api-c-charm>`
+     - All modules under a single header file
+
 .. toctree::
    :maxdepth: 1
+   :hidden:
 
    api-c-shc
    api-c-crd

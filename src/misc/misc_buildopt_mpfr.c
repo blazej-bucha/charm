@@ -14,7 +14,7 @@
 int CHARM(misc_buildopt_mpfr)(void)
 {
 #if HAVE_MPFR
-    return BUILDOPT_MPI;
+    return BUILDOPT_MPFR;
 #else
     return 0;
 #endif

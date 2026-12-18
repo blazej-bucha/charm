@@ -33,7 +33,7 @@ void CHARM(shs_cell_isurf_lr)(REAL lon0, REAL deltalon, size_t nlon,
  *
  *
  * OUTPUTS: "fi" -- A pointer to an array of dimensions "nlon" to store the
- *                  partial contributions to the the "i"th grid latitude.
+ *                  partial contributions to the "i"th grid latitude.
  *
  * ============================================================================
  *

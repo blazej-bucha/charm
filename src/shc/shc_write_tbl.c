@@ -39,6 +39,9 @@ void CHARM(shc_write_tbl)(const CHARM(shc) *shcs,
         CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
         return;
     }
+
+
+    char msg[CHARM_ERR_MAX_MSG];
     /* --------------------------------------------------------------------- */
 
 
@@ -51,7 +54,6 @@ void CHARM(shc_write_tbl)(const CHARM(shc) *shcs,
     FILE *fptr = fopen(pathname, "w");
     if (fptr == NULL)
     {
-        char msg[CHARM_ERR_MAX_MSG];
         snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't create \"%s\".", pathname);
         CHARM(err_set)(err, __FILE__, __LINE__, __func__,
                        CHARM_EFILEIO, msg);
@@ -141,6 +143,12 @@ void CHARM(shc_write_tbl)(const CHARM(shc) *shcs,
 
 
 EXIT:
-    fclose(fptr);
+    if (fclose(fptr))
+    {
+        snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't flush the stream for "
+                                         "\"%s\".", pathname);
+        CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                       CHARM_EFILEIO, msg);
+    }
     return;
 }

@@ -54,7 +54,7 @@ REAL CHARM(misc_str2real)(char *str,
      * by "STR2REAL" is an error, except for one or more spaces or the
      * terminating null byte. */
     while (*end_ptr != '\0')
-        if (!isspace(*end_ptr++))
+        if (!isspace((unsigned char)*end_ptr++))
             goto FAILURE;
 
 

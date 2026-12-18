@@ -19,12 +19,12 @@ int CHARM(misc_fprintf_real)(FILE *stream, const char *format, REAL c)
 #if CHARM_QUAD
 
 
-    int flt128_n;
+    int n;
     char buf[256];
 
 
-    flt128_n = quadmath_snprintf(buf, sizeof(buf), format, 70, c);
-    if ((size_t)flt128_n >= 256)
+    n = quadmath_snprintf(buf, sizeof(buf), format, c);
+    if (((size_t)n >= sizeof(buf)) || (n < 0))
         return -1;
 
 

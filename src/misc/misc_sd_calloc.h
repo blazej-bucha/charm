@@ -12,9 +12,9 @@
 
 #include <config.h>
 #include "../prec.h"
-#include "../src/simd/simd.h"
-#include "../src/simd/calloc_aligned.h"
-#include "../src/simd/free_aligned.h"
+#include "../simd/simd.h"
+#include "../simd/calloc_aligned.h"
+#include "../simd/free_aligned.h"
 
 
 /* Initializations */
@@ -61,7 +61,11 @@
 #else
 #   define MISC_SD_CALLOC_REAL_SIMD_ERR(x, size_dyn, size_stat, err,          \
                                         goto_label)                           \
-        REAL_SIMD (x)[(size_stat)];
+        REAL_SIMD (x)[(size_stat)];                                           \
+        for (size_t ii = 0; ii < (size_stat); ii++)                           \
+        {                                                                     \
+            (x)[ii] = SET_ZERO_R;                                             \
+        }
 #endif
 
 
@@ -79,7 +83,11 @@
     }
 #else
 #   define MISC_SD_CALLOC_RI_SIMD_ERR(x, size_dyn, size_stat, err, goto_label)\
-        RI_SIMD (x)[(size_stat)];
+        RI_SIMD (x)[(size_stat)];                                             \
+        for (size_t ii = 0; ii < (size_stat); ii++)                           \
+        {                                                                     \
+            (x)[ii] = SET_ZERO_RI;                                            \
+        }
 #endif
 
 
@@ -87,7 +95,7 @@
 #if HAVE_MPI
 #   define MISC_SD_CALLOC__BOOL_ERR(x, size_dyn, size_stat, err, goto_label)  \
     (x) = (_Bool *)CHARM(calloc_aligned)(SIMD_MEMALIGN, (size_dyn),           \
-                                         sizeof(RI_SIMD));                    \
+                                         sizeof(_Bool));                      \
     if ((x) == NULL)                                                          \
     {                                                                         \
         CHARM(err_set)((err), __FILE__, __LINE__, __func__, CHARM_EMEM,       \
@@ -96,7 +104,11 @@
     }
 #else
 #   define MISC_SD_CALLOC__BOOL_ERR(x, size_dyn, size_stat, err, goto_label)  \
-        _Bool (x)[(size_stat)];
+        _Bool (x)[(size_stat)];                                               \
+        for (size_t ii = 0; ii < (size_stat); ii++)                           \
+        {                                                                     \
+            (x)[ii] = 0;                                                      \
+        }
 #endif
 /* ------------------------------------------------------------------------- */
 
@@ -138,7 +150,7 @@
 #if HAVE_MPI
 #   define MISC_SD_CALLOC__BOOL_E(x, size_dyn, size_stat, e, goto_label)      \
     (x) = (_Bool *)CHARM(calloc_aligned)(SIMD_MEMALIGN, (size_dyn),           \
-                                         sizeof(RI_SIMD));                    \
+                                         sizeof(_Bool));                      \
     if ((x) == NULL)                                                          \
     {                                                                         \
         (e) = 1;                                                              \

@@ -2,19 +2,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>charm_shs &#8212; CHarm 0.4.11 documentation</title>
+    <title>charm_shs &#8212; CHarm 0.4.12 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=e72b7560"></script>
+    <script src="_static/documentation_options.js?v=f05ff506"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -50,11 +50,11 @@
     <link rel="prev" title="charm_crd" href="api-c-crd.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Oct 02, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -137,14 +137,12 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
-    <p class="title logo__title">CHarm v0.4.11</p>
+    <p class="title logo__title">CHarm v0.4.12</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -171,7 +169,7 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="definitions.html">Some definitions to make things clear</a></li>
+<li class="toctree-l1"><a class="reference internal" href="definitions.html">Definitions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="cookbook.html">Cookbook</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-c.html">CHarm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-py.html">PyHarm</a></li>
@@ -488,7 +486,7 @@ document.write(`
 </p>
 <p><strong>References</strong>:<ul class="simple">
 <li><p>Sneeuw, N. (1994) Global spherical harmonic analysis by least-squares and numerical quadrature methods in historical perspective. Geophysical Journal International 118:707-716</p></li>
-<li><p>Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and Company, San Francisco, 364 pp</p></li>
+<li><p>Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and Company, San Francisco, 364 pp</p></li>
 <li><p>Fukushima, T. (2012) Numerical computation of spherical harmonics of arbitrary degree and order by extending exponent of floating point numbers. Journal of Geodesy 86:271-285.</p></li>
 <li><p>Balmino, Vales, Bonvalot, Briais, 2012. Spherical harmonic modelling to ultra-high degree of Bouguer and isostatic anomalies. Journal of Geodesy 86:499-520, doi: 10.1007/s00190-011-0533-4</p></li>
 </ul>
@@ -499,7 +497,7 @@ document.write(`
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The function does not use <code class="docutils literal notranslate"><span class="pre">pnt-&gt;w</span></code>, so no constrains are applied.</p>
+<p>The function does not use <code class="docutils literal notranslate"><span class="pre">pnt-&gt;w</span></code>, so no constraints are applied.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -650,7 +648,7 @@ f}{\partial r^i \, \partial \varphi^j \, \lambda^k}\]</div>
   \cos\varphi} \, \dfrac{\partial f}{\partial \lambda}\)</span> ( <span class="math notranslate nohighlight">\(i = 0\)</span>, <span class="math notranslate nohighlight">\(j
   = 0\)</span>, <span class="math notranslate nohighlight">\(k = 1\)</span>) or <span class="math notranslate nohighlight">\(\dfrac{1}{r^2 \, \cos\varphi} \,
   \dfrac{\partial^2 f}{\partial \varphi \, \partial \lambda}\)</span> ( <span class="math notranslate nohighlight">\(i = 0\)</span>, <span class="math notranslate nohighlight">\(j = 1\)</span>, <span class="math notranslate nohighlight">\(k = 1\)</span>).</p>
-<p>The rational behind this function is twofold.</p>
+<p>The rationale behind this function is twofold.</p>
 <p><ul class="simple">
 <li><p>It lowers memory requirements when compared with <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1ab8fc2c0e8bbdf34ea05713274cc76112"><span class="std std-ref"><span class="pre">charm_shs_point_grad1()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1abb4bc19dedd230af2e54bc3d97c6c792"><span class="std std-ref"><span class="pre">charm_shs_point_grad2()</span></span></a></code>. For instance, the evaluation of the full tensor by <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1abb4bc19dedd230af2e54bc3d97c6c792"><span class="std std-ref"><span class="pre">charm_shs_point_grad2()</span></span></a></code> requires a huge amount of RAM if the point grid is really dense and/or maximum harmonic degree is large. With this function and some additional effort, the outputs from <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1ab8fc2c0e8bbdf34ea05713274cc76112"><span class="std std-ref"><span class="pre">charm_shs_point_grad1()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1abb4bc19dedd230af2e54bc3d97c6c792"><span class="std std-ref"><span class="pre">charm_shs_point_grad2()</span></span></a></code> can be reconstructed with much lower memory requirements. This will be significantly slower, but in some cases it may be the only practical solution.</p></li>
 <li><p>These quantities are sometimes needed to perform some specialized tasks, for instance, as in cap-modified spectral gravity forward modelling (Bucha et al, 2019).</p></li>
@@ -675,7 +673,7 @@ f}{\partial r^i \, \partial \varphi^j \, \lambda^k}\]</div>
 <li><p><strong>dr</strong> – <strong>[in]</strong> Order of the radial derivative (variable <span class="math notranslate nohighlight">\(i\)</span> in the equation above).</p></li>
 <li><p><strong>dlat</strong> – <strong>[in]</strong> Order of the latitudinal derivative (variable <span class="math notranslate nohighlight">\(j\)</span> in the equation above).</p></li>
 <li><p><strong>dlon</strong> – <strong>[in]</strong> Order of the longitudinal derivative (variable <span class="math notranslate nohighlight">\(k\)</span> in the equation above).</p></li>
-<li><p><strong>f</strong> – <strong>[out]</strong> Same as in <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1a47e78422d29ab4668f6140fe8a5b16af"><span class="std std-ref"><span class="pre">charm_shs_point()</span></span></a></code>, but the output quantity now represents one of the derivatives shows above.</p></li>
+<li><p><strong>f</strong> – <strong>[out]</strong> Same as in <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1a47e78422d29ab4668f6140fe8a5b16af"><span class="std std-ref"><span class="pre">charm_shs_point()</span></span></a></code>, but the output quantity now represents one of the derivatives shown above.</p></li>
 <li><p><strong>err</strong> – <strong>[out]</strong> Same as in <code class="docutils literal notranslate"><a class="reference internal" href="#charm__shs_8h_1a47e78422d29ab4668f6140fe8a5b16af"><span class="std std-ref"><span class="pre">charm_shs_point()</span></span></a></code>.</p></li>
 </ul>
 </dd>
@@ -745,7 +743,7 @@ lonmax: 1.0, 1.5, 2.0, 2.5, 3.0, 3.5
 </p>
 <p><strong>References</strong>:<ul class="simple">
 <li><p>Colombo, O. L. (1981) Numerical methods for harmonic analysis on the sphere. Reports of the Department of Geodetic Science, Report No. 310, 140 pp</p></li>
-<li><p>Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and Company, San Francisco, 364 pp</p></li>
+<li><p>Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and Company, San Francisco, 364 pp</p></li>
 <li><p>Jekeli, C., Lee, J. K., Kwon, J. H. (2007) On the computation and approximation of ultra-high-degree spherical harmonic series. Journal of Geodesy 81:603-615</p></li>
 <li><p>Fukushima, T. (2012) Numerical computation of spherical harmonics of arbitrary degree and order by extending exponent of floating point numbers. Journal of Geodesy 86:271-285.</p></li>
 <li><p>Balmino, Vales, Bonvalot, Briais, 2012. Spherical harmonic modelling to ultra-high degree of Bouguer and isostatic anomalies. Journal of Geodesy 86:499–520, doi: 10.1007/s00190-011-0533-4</p></li>
@@ -933,7 +931,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Oct 02, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

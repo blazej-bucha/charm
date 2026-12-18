@@ -18,7 +18,7 @@ GCC doesn't seem to properly align the memory which is required to execute SIMD
 CPU instructions.  You won't get any compilation error, but when running your 
 program or the check program (``make check``), you will most likely get 
 a segfault error.  Clang, for instance, does its job properly, even under 
-Cygwin, so is recommended in this case.
+Cygwin, so it is recommended in this case.
 
 The last path you can (but do not want to) take is to build the library using 
 the Microsoft's MSVC compiler.  To make it work, install some layer that will 

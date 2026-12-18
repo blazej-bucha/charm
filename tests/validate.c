@@ -81,7 +81,11 @@ long int validate(char *file, REAL *f, size_t n, REAL eps)
     }
 
 
-    fclose(fptr);
+    if (fclose(fptr))
+    {
+        fprintf(stderr, "Couldn't flush the stream for \"%s\"\n", file);
+        exit(CHARM_FAILURE);
+    }
     CHARM(err_free)(err);
     /* --------------------------------------------------------------------- */
 

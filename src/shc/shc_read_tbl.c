@@ -9,6 +9,7 @@
 #include "shc_read_mtdt.h"
 #include "shc_read_nmax_only.h"
 #include "shc_check_distribution.h"
+#include "shc_check_order.h"
 #include "../err/err_set.h"
 #include "../err/err_propagate.h"
 #include "../err/err_check_distribution.h"
@@ -57,6 +58,9 @@ unsigned long CHARM(shc_read_tbl)(const char *pathname,
             return CHARM_SHC_NMAX_ERROR;
         }
     }
+
+
+    char msg[CHARM_ERR_MAX_MSG];
     /* --------------------------------------------------------------------- */
 
 
@@ -69,7 +73,6 @@ unsigned long CHARM(shc_read_tbl)(const char *pathname,
     FILE *fptr = fopen(pathname, "r");
     if (fptr == NULL)
     {
-        char msg[CHARM_ERR_MAX_MSG];
         snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't open \"%s\".", pathname);
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFILEIO, msg);
         return CHARM_SHC_NMAX_ERROR;
@@ -200,6 +203,14 @@ unsigned long CHARM(shc_read_tbl)(const char *pathname,
         }
 
 
+        CHARM(shc_check_order)(n, m, err);
+        if (!CHARM(err_isempty)(err))
+        {
+            CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+            goto EXIT;
+        }
+
+
         cnm = CHARM(misc_str2real)(cnm_str, "Failed to convert the \"cnm\" "
                                    "coefficient to the \"REAL\" "
                                    "data format.", err);
@@ -249,6 +260,12 @@ unsigned long CHARM(shc_read_tbl)(const char *pathname,
 
 
 EXIT:
-    fclose(fptr);
+    if (fclose(fptr))
+    {
+        snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't flush the stream for "
+                                         "\"%s\".", pathname);
+        CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                       CHARM_EFILEIO, msg);
+    }
     return nmax_file;
 }

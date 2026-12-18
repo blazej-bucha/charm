@@ -24,7 +24,7 @@ void CHARM(err_handler)(CHARM(err) *err, _Bool terminate)
                     "-----------\n"
                     "CHarm ERROR\n"
                     "-----------\n"
-                    "Error code: %u                   Traceback (most "
+                    "Error code: %d                   Traceback (most "
                     "recent call last)\n\n", err->code);
 
 

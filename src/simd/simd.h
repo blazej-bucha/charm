@@ -445,12 +445,14 @@
                                                    (x)[3],  (x)[2],  \
                                                    (x)[1],  (x)[0])
 #           define OR_MASK(x, y)      _kor_mask16((x), (y))
+#           define ANDNOT_MASK(x)     _knot_mask16((x))
 #       else
 #           define LOAD_RI(x)         PINT(set)((x)[7], (x)[6], \
                                                 (x)[5], (x)[4], \
                                                 (x)[3], (x)[2], \
                                                 (x)[1], (x)[0])
 #           define OR_MASK(x, y)      _kor_mask8((x), (y))
+#           define ANDNOT_MASK(x)     _knot_mask8((x))
 #       endif
 #       define EQ_RI(x, y)            PI_MASK(cmpeq)((x), (y))
 #       define GT_RI(x, y)            PI_MASK(cmpgt)((x), (y))
@@ -461,7 +463,6 @@
 #       define SET_ZERO_R             PF(setzero)()
 #       define SET_ZERO_I             P(setzero_si512)()
 #       define SET_ZERO_RI            SET_ZERO_I
-#       define ANDNOT_MASK(x)         _knot_mask8((x))
 #       define BLEND_RI(x, y, mask)   PINT(mask_blend)((mask), (x), (y))
 
 #   elif HAVE_NEON
@@ -544,9 +545,7 @@
             __m128 sums = PF(add)(x, shuf);
             return P(cvtss_f32)(P(add_ss)(sums, PF(movehl)(shuf, sums)));
 #       else
-            return P(cvtsd_f64)(_mm_add_sd(x,
-                                PF(castps)(_mm_movehl_ps(_mm_undefined_ps(),
-                                                         _mm_castpd_ps(x)))));
+            return P(cvtsd_f64)(P(add_sd)(x, PF(unpackhi)(x, x)));
 #       endif
         }
 #   elif HAVE_AVX || HAVE_AVX2

@@ -130,7 +130,7 @@ void CHARM(gfm_cap_quu)(const mpfr_t rref,
 
     /* Legendre functions */
     /* --------------------------------------------------------------------- */
-    /* "u" represents the maximum order of the derivative of the trunction
+    /* "u" represents the maximum order of the derivative of the truncation
      * coefficients with respect to "psi" */
     pnm = CHARM(mpfr_ndarray_malloc)(NBITS, 2, (size_t)(u + 1),
                                      (size_t)(nmax + 1));
@@ -311,12 +311,23 @@ void CHARM(gfm_cap_quu)(const mpfr_t rref,
          * never knows... */
         /* ................................................................. */
         if (dkdr->ndim != dkdrdp->ndim)
+        {
+            CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
+                           "The dimensions of \"dkdr\" and \"dkdrdp\" do not "
+                           "match.");
             goto EXIT;
+        }
 
 
         for (size_t l = 0; l < dkdr->ndim; l++)
             if (dkdr->shape[l] != dkdrdp->shape[l])
+            {
+                CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                               CHARM_EFUNCARG,
+                               "The shapes of \"dkdr\" and \"dkdrdp\" do not "
+                               "match.");
                 goto EXIT;
+            }
         /* ................................................................. */
 
 
@@ -399,7 +410,7 @@ void CHARM(gfm_cap_quu)(const mpfr_t rref,
     size_t idx_pnm1 = pnm->shape[1];
 
 
-    /* To compute the trunction coefficients, we in fact need only Legendre
+    /* To compute the truncation coefficients, we in fact need only Legendre
      * functions of order "m".  Therefore, we can recompute only the elements
      * of "pnm->data" that are related to this order, as only these elements
      * will be used later.

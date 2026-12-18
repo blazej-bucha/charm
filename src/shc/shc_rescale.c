@@ -4,7 +4,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "../prec.h"
+#include "../misc/misc_check_radius.h"
 #include "../err/err_set.h"
+#include "../err/err_propagate.h"
 /* ------------------------------------------------------------------------- */
 
 
@@ -26,6 +28,17 @@ void CHARM(shc_rescale)(CHARM(shc) *shcs,
                         REAL rnew,
                         CHARM(err) *err)
 {
+    /* Sanity checks */
+    /* --------------------------------------------------------------------- */
+    CHARM(misc_check_radius)(rnew, err);
+    if (!CHARM(err_isempty)(err))
+    {
+        CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+        return;
+    }
+    /* --------------------------------------------------------------------- */
+
+
     /* Pre-computations */
     /* --------------------------------------------------------------------- */
     const REAL mu_ratio = shcs->mu / munew;

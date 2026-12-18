@@ -554,7 +554,7 @@ CHARM_EXTERN charm@P@_shc * CHARM_CDECL
 
 
 
-/** @brief Creates ``charm@P@_shc`` by coping spherical harmonic coefficients
+/** @brief Creates ``charm@P@_shc`` by copying spherical harmonic coefficients
  * of ``shcs`` starting at degree ``nmin`` and ending at degree ``nmax``.  The
  * output structure is allocated up to degree ``nmax_shcs_out`` and all
  * coefficients outside the ``nmin`` to ``nmax`` range are set to zero.
@@ -569,7 +569,7 @@ CHARM_EXTERN charm@P@_shc * CHARM_CDECL
  *
  * * ``nmax`` cannot be smaller than ``nmin``,
  *
- * * ``nmin_shcs_out`` cannot be smaller than ``nmax``,
+ * * ``nmax_shcs_out`` cannot be smaller than ``nmax``,
  *
  * * ``charm@P@_shc.distributed`` must be ``0``.
  *
@@ -696,7 +696,7 @@ CHARM_EXTERN void CHARM_CDECL charm@P@_shc_free(charm@P@_shc *shcs);
  *              if (shcs == NULL)
  *                  exit(CHARM_FAILURE);
  *
- *              // Set "nmax" to some value value equal to or smaller than
+ *              // Set "nmax" to some value equal to or smaller than
  *              // "nmax_file"
  *              // [Here goes your code]
  *
@@ -757,7 +757,7 @@ CHARM_EXTERN unsigned long CHARM_CDECL
  * The date strings ``"20050217.2400"``, ``"20050218"`` and ``"20050218.0000"``
  * represent the same epoch.  Similarly, ``"20050217.1360"`` and
  * ``"20050217.1400"`` are equal epochs.  Date strings having the format
- * ``"yyyyMMdd.2460"`` are not allowed.
+ * ``"yyyyMMdd.24mm"`` with ``mm > 0`` are not allowed.
  *
  * It must hold that ``nmax <= nmax_file``, where ``nmax_file`` is taken from
  * the ``max_degree`` keyword of the *gfc* file, and ``shcs->nmax >= nmax``.
@@ -1390,7 +1390,7 @@ CHARM_EXTERN void CHARM_CDECL charm@P@_shc_sub(charm@P@_shc *rop,
  *
  * @note Multiplying coefficients of matching degrees and orders from ``op1``
  * and ``op2`` in the spectral domain is not equivalent to the multiplication
- * the functions given by ``op1`` and ``op2`` in the spatial domain.
+ * of the functions given by ``op1`` and ``op2`` in the spatial domain.
  *
  * */
 CHARM_EXTERN void CHARM_CDECL charm@P@_shc_mul(charm@P@_shc *rop,
@@ -1625,10 +1625,11 @@ CHARM_EXTERN void CHARM_CDECL
  *
  * \endverbatim
  *
- * @note The ``shcs->mu`` and ``shcs->r`` parameters are **not** used to
- * evaluate the differece degree variances, since this appears to be the most
- * common way in practice. However, the values of ``mu`` and ``r`` in ``shcs1``
- * and ``shcs2`` **must** be equal (the function performs a check on this).
+ * @note The ``charm@P@_shc.mu`` and ``charm@P@_shc.r`` parameters are **not**
+ * used to evaluate the difference degree variances, since this appears to be
+ * the most common way in practice. However, the values of ``mu`` and ``r`` in
+ * ``shcs1`` and ``shcs2`` **must** be equal (the function performs a check on
+ * this).
  *
  * */
 CHARM_EXTERN void CHARM_CDECL
@@ -1661,17 +1662,18 @@ CHARM_EXTERN void CHARM_CDECL
  *
  * \endverbatim
  *
- * @note The ``shcs->mu`` and ``shcs->r`` parameters are **not** used to
- * evaluate the difference degree amplitudes, since this appears to be the most
- * common way in practice. However, the values of ``mu`` and ``r`` in ``shcs1``
- * and ``shcs2`` **must** be equal (the function performs a check on this).
+ * @note The ``charm@P@_shc.mu`` and ``charm@P@_shc.r`` parameters are **not**
+ * used to evaluate the difference degree amplitudes, since this appears to be
+ * the most common way in practice. However, the values of ``mu`` and ``r`` in
+ * ``shcs1`` and ``shcs2`` **must** be equal (the function performs a check on
+ * this).
  *
  * */
 CHARM_EXTERN void CHARM_CDECL
                   charm@P@_shc_dda(const charm@P@_shc *shcs1,
                                    const charm@P@_shc *shcs2,
                                    unsigned long nmax,
-                                   @RDT@ *da,
+                                   @RDT@ *dda,
                                    charm@P@_err *err);
 
 

@@ -219,7 +219,7 @@
  * useful, given that the signs for the first-order derivatives of Legendre
  * functions are switched with respect to the Legendre functions themselves.
  * So here, we specify whether the "n"th-degree contribution is added or
- * subracted when applying the symmetry of Legendre functions and of their
+ * subtracted when applying the symmetry of Legendre functions and of their
  * derivatives. */
 #undef SIGN1
 #undef SIGN2

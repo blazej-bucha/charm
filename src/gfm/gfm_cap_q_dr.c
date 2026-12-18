@@ -44,10 +44,6 @@ void CHARM(gfm_cap_q_dr)(mpfr_ndarray *rps,
 
 
     size_t idx;
-    mpfr_t tmp;
-    mpfr_init2(tmp, NBITS);
-
-
     for (unsigned k = 0; k <= kmax; k++)
     {
         for (unsigned p = 1; p <= pmax; p++)
@@ -72,7 +68,6 @@ void CHARM(gfm_cap_q_dr)(mpfr_ndarray *rps,
     }
 
 
-    mpfr_clear(tmp);
     mpfr_free_cache();
     FLUSH_UNRELEASED_MEMORY;
 

@@ -126,7 +126,7 @@ enum
  *   numerical quadrature methods in historical perspective. Geophysical 
  *   Journal International 118:707-716
  *
- * * Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and 
+ * * Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and 
  *   Company, San Francisco, 364 pp
  *
  * * Fukushima, T. (2012) Numerical computation of spherical harmonics of 
@@ -140,7 +140,7 @@ enum
  * ``charm@P@_crd_point_dh2()`` with some ``nmax_signal``.  Importantly, it is
  * assumed that **no** harmonics (frequencies) are present in the input signal
  * beyond ``nmax_signal``.  Otherwise, the output spherical harmonic
- * coefficients will suffer from the alliasing effect.
+ * coefficients will suffer from the aliasing effect.
  *
  * @param[in] f Input signal with point data given at the nodes of the ``pnt`` 
  * structure and containing harmonics up to degree ``nmax_signal`` 
@@ -221,8 +221,8 @@ CHARM_EXTERN void CHARM_CDECL
  * **A note on grid cells**
  *
  * Since the quadrature is approximate, the grid restrictions are more relaxed
- * when compared with ``charm@P@_sha_point()``.  Yet, some conditions has to be
- * fulfilled:
+ * when compared with ``charm@P@_sha_point()``.  Yet, some conditions have to 
+ * be fulfilled:
  *
  * - at least ``nmax + 1`` data values in ``f`` are required in the latitudinal 
  *   direction,
@@ -267,7 +267,7 @@ CHARM_EXTERN void CHARM_CDECL
  *   sphere. Reports of the Department of Geodetic Science, Report No. 310, 140 
  *   pp
  *
- * * Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H.
+ * * Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H.
  *   Freeman and Company, San Francisco, 364 pp
  *
  * * Jekeli, C., Lee, J. K., Kwon, J. H. (2007) On the computation
@@ -296,7 +296,7 @@ CHARM_EXTERN void CHARM_CDECL
  * ``cell->ncell`` array elements.  The mean value of the signal at
  * the ``i``-th cell in the latitudinal direction and the ``j``-th cell in the
  * longitudinal direction must be stored as ``f[i * cell->nlon + j]`` with
- * ``i = 0, 1, ..., cell->nlat - 1`` and ``j = 0, 1, ..., pnt->nlon - 1``.
+ * ``i = 0, 1, ..., cell->nlat - 1`` and ``j = 0, 1, ..., cell->nlon - 1``.
  *
  * @param[in] nmax Maximum harmonic degree of the output spherical harmonic 
  * coefficients.

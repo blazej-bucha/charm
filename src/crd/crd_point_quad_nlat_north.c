@@ -215,7 +215,8 @@ size_t CHARM(crd_point_quad_nlat_north)(size_t local_nlat,
         snprintf(err_msg, CHARM_ERR_MAX_MSG,
                          "One or more latitudes in the chunk "
                          "\"local_nlat = %zu\" and \"local_0_start = %zu\" "
-                         "exceed the total number of latitudes \"%zu\".",
+                         "exceed(s) the total number of latitudes on the "
+                         "northern hemisphere \"%zu\".",
                          local_nlat, local_0_start, nlat);
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
                        err_msg);

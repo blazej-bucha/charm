@@ -66,6 +66,8 @@ void CHARM(crd_grd_check_symm)(size_t ipv,
         else
             symmv[v] = 1;
     }
+    else
+        symmv[v] = 0;
 
 
     return;

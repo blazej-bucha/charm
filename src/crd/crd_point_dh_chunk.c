@@ -102,11 +102,6 @@ CHARM(point) *CHARM(crd_point_dh_chunk)(unsigned long nmax,
     /* --------------------------------------------------------------------- */
     CHARM(crd_point_dh_lat_w_chunk)(dhg, nmax, local_nlat, local_0_start,
                                     local_nlat_north);
-    if (!CHARM(err_isempty)(err))
-    {
-        CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
-        goto FAILURE;
-    }
     /* --------------------------------------------------------------------- */
 
 

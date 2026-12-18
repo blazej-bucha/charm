@@ -132,7 +132,7 @@ extern "C"
  *   numerical quadrature methods in historical perspective. Geophysical 
  *   Journal International 118:707-716
  *
- * - Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and 
+ * - Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and
  *   Company, San Francisco, 364 pp
  *
  * - Fukushima, T. (2012) Numerical computation of spherical harmonics of 
@@ -143,7 +143,7 @@ extern "C"
  *   ultra-high degree of Bouguer and isostatic anomalies. Journal of Geodesy 
  *   86:499-520, doi: 10.1007/s00190-011-0533-4
  *
- * @note The function does not use ``pnt->w``, so no constrains are applied.
+ * @note The function does not use ``pnt->w``, so no constraints are applied.
  *
  * @param[in] pnt Evaluation points, organized either as a **grid** or as
  * **scattered points** (see ``charm@P@_point``).
@@ -373,7 +373,7 @@ CHARM_EXTERN void CHARM_CDECL
  * \dfrac{\partial^2 f}{\partial \varphi \, \partial \lambda}\f$ (\f$i = 0\f$,
  * \f$j = 1\f$, \f$k = 1\f$).
  *
- * The rational behind this function is twofold.
+ * The rationale behind this function is twofold.
  *
  * * It lowers memory requirements when compared with
  *   ``charm@P@_shs_point_grad1()`` and ``charm@P@_shs_point_grad2()``.  For
@@ -414,7 +414,7 @@ CHARM_EXTERN void CHARM_CDECL
  * the equation above).
  *
  * @param[out] f Same as in ``charm@P@_shs_point()``, but the output quantity
- * now represents one of the derivatives shows above.
+ * now represents one of the derivatives shown above.
  *
  * @param[out] err Same as in ``charm@P@_shs_point()``.
  *
@@ -558,7 +558,7 @@ CHARM_EXTERN void CHARM_CDECL
  *   sphere. Reports of the Department of Geodetic Science, Report No. 310, 140 
  *   pp
  *
- * * Heiskannen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and 
+ * * Heiskanen, W. A., Moritz, H. (1967) Physical Geodesy. W. H. Freeman and
  *   Company, San Francisco, 364 pp
  *
  * * Jekeli, C., Lee, J. K., Kwon, J. H. (2007) On the computation and 

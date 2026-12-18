@@ -234,7 +234,7 @@ int main(int argc, char *argv[])
      *
      * Again, assigning no latitudinal chunks to some MPI process is fairly OK.
      * Below, this would translate into assigning "0" to "local_nlat" at one or
-     * more processes.  This would of course necessitate to increase
+     * more processes.  This would of course necessitate increasing
      * "local_nlat" at other processes. */
     size_t local_nlat, local_0_start;
     if (rank == 0)

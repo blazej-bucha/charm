@@ -328,9 +328,24 @@ int main(void)
     }
 
 
-    fclose(fid_shs_time);
-    fclose(fid_sha_time);
-    fclose(fid_sha_acc);
+    if (fclose(fid_shs_time))
+    {
+        fprintf(stderr, "Failed to flush the stream for \"%s\".\n",
+                file_shs_time);
+        exit(CHARM_FAILURE);
+    }
+    if (fclose(fid_sha_time))
+    {
+        fprintf(stderr, "Failed to flush the stream for \"%s\".\n",
+                file_sha_time);
+        exit(CHARM_FAILURE);
+    }
+    if (fclose(fid_sha_acc))
+    {
+        fprintf(stderr, "Failed to flush the stream for \"%s\".\n",
+                file_sha_acc);
+        exit(CHARM_FAILURE);
+    }
     CHARM(err_free)(err);
 
 

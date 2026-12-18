@@ -12,7 +12,7 @@
 
 
 
-/* Returns "1" if "shcs_block" contains coefficients of degree "m" and "0"
+/* Returns "1" if "shcs_block" contains coefficients of order "m" and "0"
  * otherwise.
  *
  * This function can be called only after calling "charm_shc_block_init" and

@@ -25,8 +25,11 @@ void CHARM(mpfr_ndarray_free)(mpfr_ndarray *x)
             mpfr_clear(x->data[i]);
 
 
-    free(x->data);
-    free(x->shape);
+    if (x->owner)
+    {
+        free(x->data);
+        free(x->shape);
+    }
     free(x);
 
 

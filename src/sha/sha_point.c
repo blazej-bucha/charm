@@ -368,6 +368,10 @@ void CHARM(sha_point)(const CHARM(point) *pnt,
 BARRIER_FFTW:
         FFTW(free)(x1);
         FFTW(free)(x2);
+
+
+        if (!CHARM_ERR_ISEMPTY_ALL_MPI_PROCESSES(err))
+            goto FAILURE_1;
     }
     /* --------------------------------------------------------------------- */
 
@@ -1101,10 +1105,11 @@ FAILURE_1:
          * was done, to the desired "rtmp" */
         CHARM(shc_rescale)(shcs, shcs->mu, rtmp, err);
         if (!CHARM(err_isempty)(err))
-        {
             CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
-            return;
-        }
+
+
+        if (!CHARM_ERR_ISEMPTY_ALL_MPI_PROCESSES(err))
+            goto EXIT;
     }
     /* --------------------------------------------------------------------- */
 

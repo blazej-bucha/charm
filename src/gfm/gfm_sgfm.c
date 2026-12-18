@@ -55,7 +55,8 @@
 
 #if SGFM_COMPILE
 
-#define GET_NUMBER_OF_DIGITS(x) ((x) > 0) ? (int)ceil(log10((double)((x)))) : 1
+#define GET_NUMBER_OF_DIGITS(x) (((x) > 0) ? \
+                                 (int)ceil(log10((double)((x)))) : 1)
 
 
 /* If "SGFM_RHO_CONST" is "1", a constant mass density is assumed.  Otherwise,
@@ -169,7 +170,7 @@ static void export_shcs_powers(CHARM(shc) *shcs,
                        path, ndp, p, ndi, i);
 
 
-    if ((ret > 0) && ((size_t)ret > sizeof(buf)))
+    if ((ret > 0) && ((size_t)ret >= sizeof(buf)))
     {
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
                        "Too small string buffer for the output file name.");
@@ -868,6 +869,12 @@ CHARM_EXTERN void CHARM_CDECL
          * and (3) the "p"th shape power */
         /* ----------------------------------------------------------------- */
         shcs = CHARM(shc_calloc)(nmaxp_threshold, PREC(1.0), PREC(1.0));
+        if (shcs == NULL)
+        {
+            CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EMEM,
+                           CHARM_ERR_MALLOC_FAILURE);
+            goto EXIT;
+        }
         /* ----------------------------------------------------------------- */
 
 
@@ -973,6 +980,14 @@ CHARM_EXTERN void CHARM_CDECL
                 shcs_tmp = CHARM(shc_calloc)(CHARM_MIN(shcs->nmax,
                                                        (unsigned long)v),
                                              PREC(1.0), PREC(1.0));
+                if (shcs_tmp == NULL)
+                {
+                    CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                                   CHARM_EMEM, CHARM_ERR_MALLOC_FAILURE);
+                    goto EXIT;
+                }
+
+
                 for (unsigned long m = 0; m <= shcs_tmp->nmax; m++)
                 {
                     for (unsigned long n = m; n <= shcs_tmp->nmax; n++)
@@ -1083,16 +1098,16 @@ CHARM_EXTERN void CHARM_CDECL
                 /* Since we have multiplied "shcs" by "vnmc" above, now we have
                  * to divide "shcs" by "vnmc" to get things back as they were.
                  * This is necessary only in case of cap-modified SGFM and if
-                 * "kmin != kmax".  The rational is that for the next radial
+                 * "kmin != kmax".  The rationale is that for the next radial
                  * derivative, we need a new set of truncation coefficients,
                  * but the original "shcs".  So we either have to store an
-                 * additinal copy of "shcs", which requires significant amount
+                 * additional copy of "shcs", which requires significant amount
                  * of additional RAM or we now divide "shcs" by "vnmc" and in
                  * the next loop iteration of "k", we will have the same "shcs"
                  * (except perhaps for rounding errors).
                  *
                  * Things get complicated if "v > 0".  In that case, "vnmc" up
-                 * to degree "n < 0" are zero.  Therefore, these coefficients
+                 * to degree "n < v" are zero.  Therefore, these coefficients
                  * were extracted from "shcs" to "shcs_tmp" before and now they
                  * have to be restored. */
                 if (kmin != kmax)

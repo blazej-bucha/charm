@@ -2,19 +2,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Some definitions to make things clear &#8212; CHarm 0.4.11 documentation</title>
+    <title>Definitions &#8212; CHarm 0.4.12 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=e72b7560"></script>
+    <script src="_static/documentation_options.js?v=f05ff506"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -50,11 +50,11 @@
     <link rel="prev" title="Building from source on Windows 10 and later" href="build-from-src-non-unix.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Oct 02, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -137,14 +137,12 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
-    <p class="title logo__title">CHarm v0.4.11</p>
+    <p class="title logo__title">CHarm v0.4.12</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -171,7 +169,7 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Some definitions to make things clear</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Definitions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="cookbook.html">Cookbook</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-c.html">CHarm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-py.html">PyHarm</a></li>
@@ -415,7 +413,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Some definitions to make things clear</h1>
+    <h1>Definitions</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -450,8 +448,8 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="some-definitions-to-make-things-clear">
-<h1>Some definitions to make things clear<a class="headerlink" href="#some-definitions-to-make-things-clear" title="Link to this heading">#</a></h1>
+  <section id="definitions">
+<h1>Definitions<a class="headerlink" href="#definitions" title="Link to this heading">#</a></h1>
 <section id="notation-summary">
 <h2>Notation summary<a class="headerlink" href="#notation-summary" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table" id="id1">
@@ -509,7 +507,7 @@ degree <span class="math notranslate nohighlight">\(n\)</span> and order <span c
 coefficients of degree <span class="math notranslate nohighlight">\(n\)</span> and order <span class="math notranslate nohighlight">\(m\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mu\)</span></p></td>
-<td><p>Scalling parameter of spherical harmonic coefficients (for instance, the
+<td><p>Scaling parameter of spherical harmonic coefficients (for instance, the
 geocentric gravitational constant)</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(R &gt; 0\)</span></p></td>
@@ -657,7 +655,7 @@ larger than the CHarm’s internal threshold limit (see <a class="reference inte
 </pre></div>
 </div>
 </li>
-<li><p>This one is obviosly not symmetric:</p>
+<li><p>This one is obviously not symmetric:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>80, 70, 60, 50, 40, 30, 25, 20, 15
 </pre></div>
 </div>
@@ -808,7 +806,7 @@ synthesis,</p>
 \lambda) \right) \, \bar{P}_{nm}(\sin\varphi){.}\]</div>
 <p>If the evaluation points <span class="math notranslate nohighlight">\((r, \varphi,\lambda)\)</span> form a grid (as defined
 in <a class="reference internal" href="#points-cells"><span class="std std-ref">Evaluation points and evaluation cells</span></a>), highly efficient FFT-based algorithms can be employed
-(e.g., Colombo, 1981; Sneeuw, 1994; Jekeli et al, 2007; Rexer and Hirt, 2015).
+(e.g., Colombo, 1981; Sneeuw, 1994; Jekeli et al., 2007; Rexer and Hirt, 2015).
 CHarm takes advantage of these algorithms in order to achieve efficient
 grid-wise numerical computations.</p>
 <p>In addition to point values of <span class="math notranslate nohighlight">\(f\)</span>, CHarm computes also mean values of
@@ -974,7 +972,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Oct 02, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

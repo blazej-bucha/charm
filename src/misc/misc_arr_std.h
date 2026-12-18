@@ -22,8 +22,8 @@ extern "C"
  *
  * @param[out] err Error reported by the function (if any).
  *
- * @return The standard devation of ``a`` normalized by the array size 
- * ``na``. In case of an error, returned is the ``nan`` value and the error is 
+ * @return The standard deviation of ``a`` normalized by the array size
+ * ``na``. In case of an error, returned is the ``nan`` value and the error is
  * written to ``err``.
  *
  * */

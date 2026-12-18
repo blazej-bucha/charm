@@ -450,7 +450,7 @@ FAILURE_1_parallel:
             {
 
                 /* Apply polar optimization if asked to do so.  Since "u1
-                 * = sin(latmin)" and "u2 = sin(latmax)", it is sufficient to
+                 * = cos(latmin)" and "u2 = cos(latmax)", it is sufficient to
                  * check "u1" only.  In other words, if the polar optimization
                  * can be applied for "u1", it can surely be applied for
                  * "u2". */

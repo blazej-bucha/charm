@@ -160,7 +160,7 @@ The density model is due to
 The density model of Goossens et al. (2020) was transformed into the form 
 required by our forward modelling method.  While the transformed models that we 
 use in this example are realistic, it is not recommended to use them in any 
-real task.  They were create for learning purposes only.
+real task.  They were created for learning purposes only.
 
 .. literalinclude:: ../../cookbook/python/gfm.py
    :language: python

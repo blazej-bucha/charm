@@ -2,19 +2,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>CHarm (C API) &#8212; CHarm 0.4.11 documentation</title>
+    <title>CHarm (C API) &#8212; CHarm 0.4.12 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=e72b7560"></script>
+    <script src="_static/documentation_options.js?v=f05ff506"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -50,11 +50,11 @@
     <link rel="prev" title="Interfaces" href="api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Oct 02, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -137,14 +137,12 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
-    <p class="title logo__title">CHarm v0.4.11</p>
+    <p class="title logo__title">CHarm v0.4.12</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -171,7 +169,7 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="definitions.html">Some definitions to make things clear</a></li>
+<li class="toctree-l1"><a class="reference internal" href="definitions.html">Definitions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="cookbook.html">Cookbook</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-c.html">CHarm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-py.html">PyHarm</a></li>
@@ -439,21 +437,53 @@ are only a few easy-to-remember systematic differences in CHarm’s API when
 working in single or quadruple precision, so separate documentations are
 omitted.  The list of the differences is given in
 <a class="reference internal" href="cookbook-c.html#charm-in-single-and-quad-precision"><span class="std std-ref">CHarm in single and quadruple precision</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="api-c-shc.html"><span class="doc">charm_shc</span></a></p></td>
+<td><p>Spherical harmonic coefficients</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api-c-crd.html"><span class="doc">charm_crd</span></a></p></td>
+<td><p>Coordinates of evaluation points and cells</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api-c-shs.html"><span class="doc">charm_shs</span></a></p></td>
+<td><p>Spherical harmonic synthesis</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api-c-sha.html"><span class="doc">charm_sha</span></a></p></td>
+<td><p>Spherical harmonic analysis</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api-c-gfm.html"><span class="doc">charm_gfm</span></a></p></td>
+<td><p>Gravity-forward modelling</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api-c-leg.html"><span class="doc">charm_leg</span></a></p></td>
+<td><p>Legendre functions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api-c-integ.html"><span class="doc">charm_integ</span></a></p></td>
+<td><p>Integrals</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api-c-misc.html"><span class="doc">charm_misc</span></a></p></td>
+<td><p>Miscellaneous</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api-c-err.html"><span class="doc">charm_err</span></a></p></td>
+<td><p>Error handling</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api-c-mpi.html"><span class="doc">charm_mpi</span></a></p></td>
+<td><p>Distributed computing with MPI</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api-c-glob.html"><span class="doc">charm_glob</span></a></p></td>
+<td><p>Global variables</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api-c-charm.html"><span class="doc">charm</span></a></p></td>
+<td><p>All modules under a single header file</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="api-c-shc.html">charm_shc</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-crd.html">charm_crd</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-shs.html">charm_shs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-sha.html">charm_sha</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-gfm.html">charm_gfm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-leg.html">charm_leg</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-integ.html">charm_integ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-misc.html">charm_misc</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-err.html">charm_err</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-mpi.html">charm_mpi</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-glob.html">charm_glob</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-c-charm.html">charm</a></li>
-</ul>
 </div>
 </section>
 
@@ -521,7 +551,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Oct 02, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

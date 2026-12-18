@@ -67,10 +67,14 @@ CHARM(shc_block) *CHARM(shc_block_init)(const CHARM(shc) *shcs)
 
     if (shcs->distributed)
     {
+        shcs_block->owner   = 1;
+
+
         /* "n" is the maximum number of coefficients that can be stored in
          * "shcs_block->c" and "shcs_block->s" */
         size_t n = CHARM(glob_get_shc_block_nmax_multiplier)() *
                    (shcs->nmax + 1);
+        shcs_block->ncs_max = n;
 
 
         shcs_block->c = (REAL *)calloc(n, sizeof(REAL));
@@ -94,10 +98,6 @@ CHARM(shc_block) *CHARM(shc_block_init)(const CHARM(shc) *shcs)
 BARRIER:
         if (!CHARM_ERR_ISEMPTY_ALL_MPI_PROCESSES(err))
             goto FAILURE;
-
-
-        shcs_block->ncs_max = n;
-        shcs_block->owner   = 1;
 
 
         int mpi_size;

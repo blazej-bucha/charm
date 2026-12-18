@@ -2,19 +2,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="./" data-theme="dark">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>charm_leg &#8212; CHarm 0.4.11 documentation</title>
+    <title>charm_leg &#8212; CHarm 0.4.12 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=e72b7560"></script>
+    <script src="_static/documentation_options.js?v=f05ff506"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -50,11 +50,11 @@
     <link rel="prev" title="charm_gfm" href="api-c-gfm.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Oct 02, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="dark">
 
   
   
@@ -137,14 +137,12 @@
   
     
     
-      
     
-    
-    <img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>
-    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>`);</script>
+    <img src="_static/charm-logo.png" class="logo__image only-dark" alt=""/>
+    <script>document.write(`<img src="_static/charm-logo.png" class="logo__image only-light" alt=""/>`);</script>
   
   
-    <p class="title logo__title">CHarm v0.4.11</p>
+    <p class="title logo__title">CHarm v0.4.12</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -171,7 +169,7 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="definitions.html">Some definitions to make things clear</a></li>
+<li class="toctree-l1"><a class="reference internal" href="definitions.html">Definitions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="cookbook.html">Cookbook</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-c.html">CHarm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cookbook-py.html">PyHarm</a></li>
@@ -626,7 +624,7 @@ document.write(`
 </ul>
 </p>
 <p>If <code class="docutils literal notranslate"><a class="reference internal" href="#structcharm__pnmj_1a9e1286b8ed04e0c1f054962dbf9fea3b"><span class="std std-ref"><span class="pre">charm_pnmj.ordering</span></span></a></code> is <code class="docutils literal notranslate"><a class="reference internal" href="#charm__leg_8h_1a99fb83031ce9923c84392b4e92f956b5a84f15dbcd4746ccae38dc2b14310bb1b"><span class="std std-ref"><span class="pre">CHARM_LEG_PMNJ</span></span></a></code>, the following loop order is recommended for fast sequential access to the <span class="math notranslate nohighlight">\(P_{nmj}\)</span> coefficients: harmonic order <code class="docutils literal notranslate"><span class="pre">m</span></code>, harmonic degree <code class="docutils literal notranslate"><span class="pre">n</span></code> and wave-number-related variable <code class="docutils literal notranslate"><span class="pre">j</span></code>; e.g.:</p>
-<p><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">charm_pnmj</span><span class="w"> </span><span class="o">*</span><span class="n">pnmj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">charm_leg_pnmj_calloc</span><span class="p">(</span><span class="n">nmax</span><span class="p">,</span><span class="w"> </span><span class="n">CHARM_LEG_PMNJ</span><span class="p">)</span>
+<p><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">charm_pnmj</span><span class="w"> </span><span class="o">*</span><span class="n">pnmj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">charm_leg_pnmj_calloc</span><span class="p">(</span><span class="n">nmax</span><span class="p">,</span><span class="w"> </span><span class="n">CHARM_LEG_PMNJ</span><span class="p">);</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nmax</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="o">++</span><span class="p">)</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nmax</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="p">)</span>
 <span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
@@ -635,7 +633,7 @@ document.write(`
 </div>
 </p>
 <p>If <code class="docutils literal notranslate"><a class="reference internal" href="#structcharm__pnmj_1a9e1286b8ed04e0c1f054962dbf9fea3b"><span class="std std-ref"><span class="pre">charm_pnmj.ordering</span></span></a></code> is <code class="docutils literal notranslate"><a class="reference internal" href="#charm__leg_8h_1a99fb83031ce9923c84392b4e92f956b5a5ec9f4ee46cf0ec6dcb8cc68cae922b0"><span class="std std-ref"><span class="pre">CHARM_LEG_PMJN</span></span></a></code>, the recommended loop order is:</p>
-<p><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">charm_pnmj</span><span class="w"> </span><span class="o">*</span><span class="n">pnmj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">charm_leg_pnmj_calloc</span><span class="p">(</span><span class="n">nmax</span><span class="p">,</span><span class="w"> </span><span class="n">CHARM_LEG_PMJN</span><span class="p">)</span>
+<p><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">charm_pnmj</span><span class="w"> </span><span class="o">*</span><span class="n">pnmj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">charm_leg_pnmj_calloc</span><span class="p">(</span><span class="n">nmax</span><span class="p">,</span><span class="w"> </span><span class="n">CHARM_LEG_PMJN</span><span class="p">);</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nmax</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="o">++</span><span class="p">)</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="n">nmax</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
 <span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CHARM_MAX</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j</span><span class="p">);</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nmax</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="p">)</span>
@@ -748,7 +746,7 @@ By Blažej Bucha
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Oct 02, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p>
   </div>

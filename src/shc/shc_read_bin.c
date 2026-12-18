@@ -3,10 +3,12 @@
 #include <config.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 #include "../prec.h"
 #include "../err/err_set.h"
 #include "../err/err_propagate.h"
 #include "../err/err_check_distribution.h"
+#include "../misc/misc_check_radius.h"
 #include "shc_reset_coeffs.h"
 #include "shc_check_distribution.h"
 #include "shc_read_nmax_only.h"
@@ -54,6 +56,9 @@ unsigned long CHARM(shc_read_bin)(const char *pathname,
             return CHARM_SHC_NMAX_ERROR;
         }
     }
+
+
+    char msg[CHARM_ERR_MAX_MSG];
     /* ===================================================================== */
 
 
@@ -66,7 +71,6 @@ unsigned long CHARM(shc_read_bin)(const char *pathname,
     FILE *fptr = fopen(pathname, "rb");
     if (fptr == NULL)
     {
-        char msg[CHARM_ERR_MAX_MSG];
         snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't open \"%s\".", pathname);
         CHARM(err_set)(err, __FILE__, __LINE__, __func__,
                        CHARM_EFILEIO, msg);
@@ -150,7 +154,15 @@ unsigned long CHARM(shc_read_bin)(const char *pathname,
      * "shcs" structure.  Note that we do not touch "shcs->nmax", "shcs->nc"
      * and "shcs->ns". */
     shcs->mu = mu;
-    shcs->r  = r;
+
+
+    CHARM(misc_check_radius)(r, err);
+    if (!CHARM(err_isempty)(err))
+    {
+        CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+        goto EXIT;
+    }
+    shcs->r = r;
 
 
     /* Reset all coefficients in "shcs" to zero */
@@ -193,7 +205,13 @@ unsigned long CHARM(shc_read_bin)(const char *pathname,
 
 
 EXIT:
-    fclose(fptr);
+    if (fclose(fptr))
+    {
+        snprintf(msg, CHARM_ERR_MAX_MSG, "Couldn't flush the stream for "
+                                         "\"%s\".", pathname);
+        CHARM(err_set)(err, __FILE__, __LINE__, __func__,
+                       CHARM_EFILEIO, msg);
+    }
     return nmax_file;
 }
 
@@ -211,9 +229,12 @@ static int read_cnmsnm(FILE *fptr,
                        CHARM(shc) *shcs)
 {
     /* "fseek" needs "move_ptr" to be of "long" data type, so we do the
-     * conversion here explicitly, rather than implicitly when calling
-     * "fseek". */
-    long move_ptr = (long)((nmax_file - nmax) * sizeof(REAL));
+     * conversion here explicitly, rather than implicitly when calling "fseek".
+     * But first, let's check that we can safely cast "offset" to "long". */
+    unsigned long offset = (nmax_file - nmax) * sizeof(REAL);
+    if (offset > (unsigned long)(LONG_MAX))
+        return 4;
+    long move_ptr = (long)(offset);
     _Bool move_ptr_bool = nmax < nmax_file;
 
 

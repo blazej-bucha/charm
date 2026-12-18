@@ -19,7 +19,7 @@
  * If "check_gaps == 1", checked is also that there are no gaps between the
  * chunks.  This is useful with the MPI support.  First, one sums "nchunk" and
  * gathers all "order" across all MPI processes.  Then, one uses this routine
- * with "check_gaps = 1" to check for gaps with these news "nchunk_all" and
+ * with "check_gaps = 1" to check for gaps with these new "nchunk_all" and
  * "order_all".
  *
  * */
@@ -107,8 +107,7 @@ int CHARM(shc_check_chunk_orders)(unsigned long nmax,
             max_tmp = order[2 * jj + 1];
 
 
-            if (((min >= min_tmp ) && (min <= max_tmp)) ||
-                ((max >= min_tmp ) && (max <= max_tmp)))
+            if (CHARM_MAX(min, min_tmp) <= CHARM_MIN(max, max_tmp))
             {
                 snprintf(err_msg, CHARM_ERR_MAX_MSG,
                                  "Chunks \"%lu, %lu\" and \"%lu, %lu\" "

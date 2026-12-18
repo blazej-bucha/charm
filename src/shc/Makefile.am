@@ -35,6 +35,7 @@ libcharm@P@_shc_la_SOURCES = shc_da.c \
 							 shc_block_reset_coeffs.c \
 							 shc_block_set_mfirst.c \
 							 shc_check_chunk_orders.c \
+							 shc_check_order.c \
 							 shc_local_ncs.c \
 							 shc_free.c \
 							 shc_read_bin.c \

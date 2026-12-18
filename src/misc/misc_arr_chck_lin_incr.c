@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "../prec.h"
 #include "../err/err_set.h"
+#include "../err/err_propagate.h"
 #include "misc_is_nearly_equal.h"
 #include "misc_arr_min.h"
 #include "misc_arr_chck_lin_incr.h"
@@ -15,16 +16,19 @@
 
 
 
-int CHARM(misc_arr_chck_lin_incr)(const REAL *arr, size_t size,
-                                  size_t first, size_t every_nth,
-                                  REAL eps, CHARM(err) *err)
+int CHARM(misc_arr_chck_lin_incr)(const REAL *arr,
+                                  size_t size,
+                                  size_t first,
+                                  size_t every_nth,
+                                  REAL eps,
+                                  CHARM(err) *err)
 {
     /* Error checks */
     /* --------------------------------------------------------------------- */
-    if (size < 1)
+    if (size < 2)
     {
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
-                       "The array size cannot be smaller than \"1\".");
+                       "The array size cannot be smaller than \"2\".");
 
 
         return -9999;
@@ -42,21 +46,10 @@ int CHARM(misc_arr_chck_lin_incr)(const REAL *arr, size_t size,
     }
 
 
-    if (first >= size)
+    if ((first + every_nth) >= size)
     {
         CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
-                       "\"first\" must be smaller than \"size\".");
-
-
-        return -9999;
-
-    }
-
-
-    if (every_nth >= size)
-    {
-        CHARM(err_set)(err, __FILE__, __LINE__, __func__, CHARM_EFUNCARG,
-                       "\"every_nth\" must be smaller than \"size\".");
+                       "\"first + every_nth\" must be smaller than \"size\".");
 
 
         return -9999;
@@ -67,35 +60,34 @@ int CHARM(misc_arr_chck_lin_incr)(const REAL *arr, size_t size,
 
     /* Check the first condition */
     /* --------------------------------------------------------------------- */
-    if (CHARM(misc_is_nearly_equal)(arr[first],
-                                    CHARM(misc_arr_min)(arr + first,
-                                                        size - first,
-                                                        err),
-                                    eps) == 0)
+    REAL min_val = CHARM(misc_arr_min)(arr + first, size - first, err);
+    if (!CHARM(err_isempty)(err))
+    {
+        CHARM(err_propagate)(err, __FILE__, __LINE__, __func__);
+        return -9999;
+    }
+
+
+    if (CHARM(misc_is_nearly_equal)(arr[first], min_val, eps) == 0)
         return 1;
     /* --------------------------------------------------------------------- */
 
 
     /* Get the step of the array considering the "every_nth" value */
     /* --------------------------------------------------------------------- */
-    REAL step;
-    if (size > 1)
-    {
-        step = arr[first + every_nth] - arr[first];
+    REAL step = arr[first + every_nth] - arr[first];
 
-        /* Check whether "step" is positive */
-        if (step <= PREC(0.0))
-            return 2;
-    }
-    else
-        step = PREC(0.0);
+    /* Check whether "step" is positive */
+    if (step <= PREC(0.0))
+        return 2;
     /* --------------------------------------------------------------------- */
 
 
     /* Check whether the array step is constant for the entire array. */
     /* --------------------------------------------------------------------- */
     for (size_t i = first + every_nth; i < size; i += every_nth)
-        if (CHARM(misc_is_nearly_equal)(step, arr[i] - arr[i - every_nth],
+        if (CHARM(misc_is_nearly_equal)(step,
+                                        arr[i] - arr[i - every_nth],
                                         eps) == 0)
             return 2;
     /* --------------------------------------------------------------------- */
